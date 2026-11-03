@@ -1160,6 +1160,45 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .work-card h3 { font-size: 1.03rem; font-weight: 800; margin-bottom: .7rem; line-height: 1.4; }
 .work-card p { font-size: .89rem; color: var(--text-muted); line-height: 1.7; }
 
+/* ---------- Evidence ---------- */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.evidence-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.evidence-media {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.evidence-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.evidence-body { display: flex; flex-direction: column; flex-grow: 1; padding: 1.5rem 1.7rem 1.7rem; }
+.evidence-tag { font-size: .78rem; font-weight: 700; color: var(--accent); margin-bottom: .5rem; }
+.evidence-body h3 { font-size: 1.08rem; font-weight: 800; line-height: 1.4; margin-bottom: .7rem; }
+.evidence-body p:not(.evidence-tag) { font-size: .89rem; color: var(--text-muted); line-height: 1.7; flex-grow: 1; }
+.evidence-link {
+  align-self: flex-start;
+  margin-top: 1.1rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.evidence-link:hover { text-decoration: underline; }
+
 /* ---------- Contact ---------- */
 .contact-section { text-align: center; }
 .contact-inner { max-width: 600px; }
@@ -1296,6 +1335,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .projects-grid { grid-template-columns: 1fr; }
   .other-projects-grid { grid-template-columns: repeat(2, 1fr); }
   .work-grid { grid-template-columns: 1fr; }
+  .evidence-grid { grid-template-columns: 1fr; }
   .case-hero { grid-template-columns: 1fr 150px; }
   .case-screen-grid { grid-template-columns: repeat(2, 1fr); }
   .case-role-grid { grid-template-columns: 1fr; }
