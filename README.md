@@ -3,7 +3,7 @@
 > AI 기능을 실서비스에 붙이고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자입니다. 화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포했고, 그중 운영(트래픽 · 비용 산정, 테스트, 인프라)을 가장 깊게 다룹니다.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-3457FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://inhadissolve.github.io/portfolio/)
-[![Resume PDF](https://img.shields.io/badge/Resume-PDF-EF4444?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201)
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF-EF4444?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201b)
 [![Portfolio PDF](https://img.shields.io/badge/Case_Studies-PDF-6366F1?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20260901)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/inhadissolve)
 [![Blog](https://img.shields.io/badge/Tech_Blog-03C75A?style=for-the-badge&logo=naver&logoColor=white)](https://blog.naver.com/dissolve_chan)
@@ -27,7 +27,7 @@
 
 ### 최신 문서
 
-- [이력서 PDF](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201)
+- [이력서 PDF](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201b)
 - [프로젝트 포트폴리오 PDF](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20260901)
 - 문서 반영일: 이력서 **2026.12.01**, 프로젝트 포트폴리오 **2026.09.01**. 제공된 PDF 원본을 다운로드할 수 있습니다.
 
