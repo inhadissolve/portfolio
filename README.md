@@ -4,7 +4,7 @@
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-3457FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://inhadissolve.github.io/portfolio/)
 [![Resume PDF](https://img.shields.io/badge/Resume-PDF-EF4444?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201b)
-[![Portfolio PDF](https://img.shields.io/badge/Case_Studies-PDF-6366F1?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20261201b)
+[![Portfolio PDF](https://img.shields.io/badge/Case_Studies-PDF-6366F1?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20261201c)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/inhadissolve)
 [![Blog](https://img.shields.io/badge/Tech_Blog-03C75A?style=for-the-badge&logo=naver&logoColor=white)](https://blog.naver.com/dissolve_chan)
 [![Notion](https://img.shields.io/badge/Notion_Portfolio-000000?style=for-the-badge&logo=notion&logoColor=white)](https://app.notion.com/p/0f72a03e23d9832d8dc381d08168d0c7)
@@ -28,7 +28,7 @@
 ### 최신 문서
 
 - [이력서 PDF](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201b)
-- [프로젝트 포트폴리오 PDF](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20261201b)
+- [프로젝트 포트폴리오 PDF](https://inhadissolve.github.io/portfolio/assets/portfolio.pdf?v=20261201c)
 - 문서 반영일: **2026.12.01**. 제공된 PDF 원본을 다운로드할 수 있습니다.
 
 ## 주요 성과
