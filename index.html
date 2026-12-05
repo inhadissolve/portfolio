@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자 포트폴리오</title>
-<meta name="description" content="AI 기능을 실서비스에 붙이고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자 김찬혁의 포트폴리오. 화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포한 경험과 1위 3회를 포함한 수상 6회를 소개합니다.">
-<meta name="theme-color" content="#3457ff">
+<title>김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자</title>
+<meta name="description" content="AI 기능을 실서비스에 붙이고 트래픽, 비용, 장애까지 운영해본 백엔드 개발자 김찬혁의 포트폴리오입니다. 메모라이즈, Astra, HomeFit 세 프로젝트를 근거와 함께 소개합니다.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자 포트폴리오">
-<meta property="og:description" content="AI 기능을 실서비스에 붙이고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자 김찬혁의 포트폴리오. 화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포한 경험과 1위 3회를 포함한 수상 6회를 소개합니다.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:title" content="김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자">
+<meta property="og:description" content="AI 기능을 실서비스에 붙이고 트래픽, 비용, 장애까지 운영해본 백엔드 개발자 김찬혁의 포트폴리오입니다.">
+<meta property="og:image" content="https://inhadissolve.github.io/portfolio/assets/og-image.png?v=20261204">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자 포트폴리오">
-<meta name="twitter:description" content="AI 기능을 실서비스에 붙이고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자 김찬혁의 포트폴리오">
-<meta name="twitter:image" content="assets/og-image.png">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="icon" href="assets/favicon.svg?v=20261204" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg?v=20261204">
 
+<script>
+  // 저장해 둔 화면 모드를 첫 그리기 전에 적용한다
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="css/style.css?v=20261103-1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="css/style.css?v=20261205-1">
 
 <script type="application/ld+json">
 {
@@ -34,1925 +35,301 @@
   "alternateName": "Chanhyeok Kim",
   "jobTitle": "Backend Developer",
   "email": "mailto:dissolve1882@naver.com",
-  "url": "https://github.com/inhadissolve",
+  "url": "https://inhadissolve.github.io/portfolio/",
   "sameAs": [
     "https://github.com/inhadissolve",
     "https://blog.naver.com/dissolve_chan"
   ],
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "인하대학교"
-  }
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "인하대학교" }
 }
 </script>
 </head>
-<body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<body id="top" class="home">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#home" class="logo">CH<span>.</span></a>
-
-    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
-      <a href="#awards" data-nav>Awards</a>
-      <a href="#projects" data-nav>Projects</a>
-      <a href="#evidence" data-nav>Evidence</a>
-      <a href="#skills" data-nav>Skills</a>
-      <a href="#experience" data-nav>Experience</a>
-      <a href="#about" data-nav>About</a>
-      <a href="#contact" data-nav>Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="다크 모드 전환">
-        <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path></svg>
-        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"></path></svg>
-      </button>
-      <button id="navToggle" class="icon-btn nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<nav class="section-dots" id="sectionDots" aria-label="섹션 바로가기">
-  <span class="section-dots-track" aria-hidden="true"><span class="section-dots-fill" id="dotsFill"></span></span>
-  <a href="#awards" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Awards</span>
-  </a>
-  <a href="#projects" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Projects</span>
-  </a>
-  <a href="#evidence" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Evidence</span>
-  </a>
-  <a href="#skills" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Skills</span>
-  </a>
-  <a href="#experience" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Experience</span>
-  </a>
-  <a href="#about" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">About</span>
-  </a>
-  <a href="#contact" class="dot-link" data-dot>
-    <span class="dot"></span>
-    <span class="dot-label">Contact</span>
-  </a>
+<!-- 화면 오른쪽의 구획 표시. 넓은 화면에서만 보인다 -->
+<nav class="dots" aria-label="구획 바로가기">
+  <a href="#intro">소개</a>
+  <a href="#experience">경험</a>
+  <a href="#strengths">역량</a>
+  <a href="#awards">수상</a>
+  <a href="#contact">문의</a>
 </nav>
 
-<main id="main">
-
-  <!-- HERO -->
-  <section id="home" class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="blob blob-1"></span>
-      <span class="blob blob-2"></span>
-      <span class="blob blob-3"></span>
-    </div>
-
-    <div class="container hero-inner">
-      <p class="eyebrow reveal">BACKEND DEVELOPER</p>
-      <h1 class="hero-title reveal">AI 기능을 실서비스에 붙이고,<br><span class="text-accent">트래픽 · 비용 · 장애까지 운영해본</span><br>백엔드 개발자 김찬혁입니다.</h1>
-      <p class="hero-sub reveal">화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포했고, 그중 가장 깊게 다루는 것은 운영입니다. 커넥션 상한과 폴링 부하를 계산해 <strong>피크 기간 운영 기준</strong>을 세웠고, AI 호출은 예산 · 한도 가드레일로 비용까지 관리합니다.</p>
-
-      <div class="hero-cta reveal">
-        <a href="#awards" class="btn btn-primary">수상 · 프로젝트 보기</a>
-        <a href="assets/resume.pdf?v=20261201b" download="김찬혁_이력서.pdf" class="btn btn-outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          이력서 다운로드
-        </a>
-        <a href="assets/portfolio.pdf?v=20261201c" download="김찬혁_포트폴리오.pdf" class="btn btn-outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          포트폴리오 다운로드
-        </a>
-      </div>
-
-      <div class="hero-links reveal">
-        <a href="https://github.com/inhadissolve" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.22.66.8.55A10.97 10.97 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5Z"></path></svg>
-        </a>
-        <a href="mailto:dissolve1882@naver.com" class="social-link" aria-label="이메일">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg>
-        </a>
-        <a href="https://blog.naver.com/dissolve_chan" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="기술 블로그">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h8.5L20 8.5V19.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5Z"></path><path d="M14 4v4.5h4.5"></path><path d="M8 13h8M8 16.5h5"></path></svg>
-        </a>
-      </div>
-
-      <dl class="hero-stats reveal">
-        <div><dt>6회</dt><dd>수상 · 1위 3회</dd></div>
-        <div><dt>481명</dt><dd>실사용 회원</dd></div>
-        <div><dt>3,514개</dt><dd>자동화 테스트</dd></div>
-      </dl>
-    </div>
-
-    <a href="#awards" class="scroll-cue" aria-label="아래로 스크롤">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"></path><path d="m5 12 7 7 7-7"></path></svg>
-    </a>
+<main id="main" class="home-main">
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <img class="intro-photo" src="assets/profile.jpg" width="480" height="599" alt="김찬혁" decoding="async">
+    <h1 id="intro-title">AI 기능을 실서비스에 붙이고 <br>트래픽, 비용, 장애까지 운영해본 <br>백엔드 개발자 <em>김찬혁</em>입니다.</h1>
+    <p class="intro-sub">혼자 운영하는 학습 서비스와 팀 프로젝트에서 서버를 맡아 왔습니다. <br>인하대학교 전기전자공학부, 2027년 2월 졸업 예정입니다.</p>
   </section>
 
-  <!-- AWARDS -->
-  <section id="awards" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">AWARDS</p>
-      <h2 class="section-title reveal">1위 3회를 포함해 6번 수상했습니다</h2>
-      <p class="section-lead reveal">모든 상은 직접 만든 프로젝트에서 나왔습니다. 카드를 누르면 해당 프로젝트를 바로 볼 수 있습니다.</p>
+  <!-- 첫 화면 아래에서 시작해 스크롤하면 위에 붙는 메뉴 -->
+  <nav class="pill" aria-label="주요 메뉴">
+    <a href="#intro"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>소개</a>
+    <a href="#experience"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v14c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z"/><path d="M12 6v14"/></svg>경험</a>
+    <a href="#strengths"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>역량</a>
+    <a href="#awards"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>수상</a>
+    <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>문의</a>
+    <button id="themeToggle" class="pill-theme" type="button" aria-pressed="false" aria-label="어두운 화면" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </nav>
 
-      <div class="award-grid reveal">
-        <article class="award-card award-card-top">
-          <span class="award-rank">1위 · 대상</span>
-          <h3 class="award-card-title">탄소중립 Innovation Academy 5기 기업연계 프로젝트</h3>
-          <p class="award-card-project">RealGain · 산업 데이터 이상탐지 AI · AI/HW 파트</p>
-          <p class="award-card-date">2025.09 ~ 2025.12</p>
-          <button class="award-card-link" type="button" data-project-dialog="realgainDialog" aria-haspopup="dialog" aria-controls="realgainDialog">프로젝트 보기 →</button>
-        </article>
-        <article class="award-card award-card-top">
-          <span class="award-rank">1위 · 최우수상 · 총장상</span>
-          <h3 class="award-card-title">인하대학교 오픈소스 SW 페스티벌</h3>
-          <p class="award-card-project">수담(手談) · 실시간 수어 인식 · 번역 · 팀장</p>
-          <p class="award-card-date">2025.09 ~ 2025.10</p>
-          <button class="award-card-link" type="button" data-project-dialog="sudamDialog" aria-haspopup="dialog" aria-controls="sudamDialog">프로젝트 보기 →</button>
-        </article>
-        <article class="award-card award-card-top">
-          <span class="award-rank">1위 · 대상</span>
-          <h3 class="award-card-title">KSEB 미니프로젝트</h3>
-          <p class="award-card-project">IssueOne · AI 개인 맞춤 뉴스 요약 · AI/BE 담당</p>
-          <p class="award-card-date">2025.03 ~ 2025.06</p>
-          <button class="award-card-link" type="button" data-project-dialog="issueoneDialog" aria-haspopup="dialog" aria-controls="issueoneDialog">프로젝트 보기 →</button>
-        </article>
-        <article class="award-card">
-          <span class="award-rank">3위 · 우수상</span>
-          <h3 class="award-card-title">KSEB 팀 프로젝트</h3>
-          <p class="award-card-project">수담(手談) · 7인 팀 팀장</p>
-          <p class="award-card-date">2025.07 ~ 2025.09</p>
-          <button class="award-card-link" type="button" data-project-dialog="sudamDialog" aria-haspopup="dialog" aria-controls="sudamDialog">프로젝트 보기 →</button>
-        </article>
-        <article class="award-card">
-          <span class="award-rank">개인 선정 · 베스트 챌린저</span>
-          <h3 class="award-card-title">UMC 10th Backend(Node.js) 파트</h3>
-          <p class="award-card-project">HomeFit · 10인 팀 백엔드 팀장</p>
-          <p class="award-card-date">2026.08</p>
-          <button class="award-card-link" type="button" data-project-dialog="homefitDialog" aria-haspopup="dialog" aria-controls="homefitDialog">프로젝트 보기 →</button>
-        </article>
-        <article class="award-card">
-          <span class="award-rank">개인 선정 · 우수 교육생</span>
-          <h3 class="award-card-title">KSEB 부트캠프 4기</h3>
-          <p class="award-card-project">전체 수료생 중 8명 선정</p>
-          <p class="award-card-date">2025.01 ~ 2025.11</p>
-          <a class="award-card-link" href="#awardEvidenceTitle">증빙 보기 ↓</a>
-        </article>
-      </div>
+  <section class="block" aria-labelledby="numbers-title">
+    <p class="kicker">한눈에 보기</p>
+    <h2 id="numbers-title" class="block-title">세 프로젝트에서 남긴 숫자입니다.</h2>
+    <ul class="stats">
+      <li><a href="#memorize"><strong>481명</strong><span>메모라이즈 회원</span><small>2026.12.01 기준</small></a></li>
+      <li><a href="#astra"><strong>370개</strong><span>Astra 백엔드 테스트</span><small>2026.11.25 기준</small></a></li>
+      <li><a href="#homefit"><strong>5분</strong><span>HomeFit 데모데이</span><small>접속 불가, 손대지 않고 복구</small></a></li>
+    </ul>
 
-      <div class="award-evidence reveal" aria-labelledby="awardEvidenceTitle">
-        <div class="award-evidence-heading">
-          <p class="case-section-index">CERTIFICATES</p>
-          <h3 id="awardEvidenceTitle">교육 수료 · 개인 성과</h3>
-          <p>사진이나 상장을 누르면 원본 크기로 확인할 수 있습니다.</p>
-        </div>
-        <div class="award-evidence-grid">
-          <figure class="award-evidence-card award-evidence-card-photo">
-            <a href="assets/awards/kseb-excellent-trainee.webp" target="_blank" rel="noopener noreferrer" aria-label="KSEB 개인 우수 교육생 시상 사진 원본 보기">
-              <img src="assets/awards/kseb-excellent-trainee.webp" alt="KSEB 부트캠프 개인 우수 교육생으로 선정되어 수상하는 김찬혁" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>KSEB 개인 우수 교육생 시상</strong><span>전체 수료생 중 8명 선정</span></figcaption>
-          </figure>
-          <figure class="award-evidence-card">
-            <a href="assets/awards/kseb-excellent-trainee-certificate.webp" target="_blank" rel="noopener noreferrer" aria-label="KSEB 개인 우수상 상장 원본 보기">
-              <img src="assets/awards/kseb-excellent-trainee-certificate.webp" alt="KSEB 부트캠프 개인 우수상 상장" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>KSEB 개인 우수상</strong><span>교육 참여와 프로젝트 성과 인정</span></figcaption>
-          </figure>
-          <figure class="award-evidence-card">
-            <a href="assets/awards/kseb-completion-certificate.webp" target="_blank" rel="noopener noreferrer" aria-label="KSEB 부트캠프 수료증 원본 보기">
-              <img src="assets/awards/kseb-completion-certificate.webp" alt="K-Software Empowerment Bootcamp 수료증" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>KSEB 부트캠프 수료</strong><span>K-Software Empowerment Bootcamp 4기</span></figcaption>
-          </figure>
-        </div>
+    <div class="lists">
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>개발 연혁</h3>
+        <ol>
+          <li><time>2026.09 ~ 12</time><b>Astra 팀장, 백엔드</b><span>탄소중립 Innovation Academy 7기</span></li>
+          <li><time>2026.06 ~ 08</time><b>HomeFit 백엔드 팀장</b><span>UMC 10th</span></li>
+          <li><time>2025.11 ~ 운영 중</time><b>메모라이즈 기획, 개발, 운영</b><span>1인 개발</span></li>
+          <li><time>2025.07 ~ 08</time><b>수담 7인 팀 팀장</b><span>실시간 수어 인식과 번역</span></li>
+          <li><time>2025</time><b>RealGain AI/HW 파트</b><span>기업 연계 프로젝트</span></li>
+          <li><time>2025</time><b>IssueOne 백엔드</b><span>AI 뉴스 요약 서비스</span></li>
+          <li><time>2025.01</time><b>부트캠프에서 개발 시작</b><span>첫 두 달, 주 5일 하루 10시간</span></li>
+        </ol>
+        <h3 class="mt-9"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>교육과 대외활동</h3>
+        <ol>
+          <li><time>2026</time><b>UMC 10th Backend 파트</b><span>HomeFit 백엔드 팀장</span></li>
+          <li><time>2025, 2026</time><b>탄소중립 Innovation Academy</b><span>RealGain(2025), Astra(7기, 2026)</span></li>
+          <li><time>2025</time><b>KSEB 부트캠프 4기</b><span>수담 7인 팀 팀장</span></li>
+        </ol>
       </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>프로젝트 수상</h3>
+        <ol>
+          <li><time>2025</time><b>K-Softvation Showcase 프로젝트 경진대회 우수상</b><span>정보통신기획평가원장상, 신세계 I&amp;C 산학협력, 수담</span></li>
+          <li><time>2025</time><b>오픈소스SW 페스티벌 최우수상</b><span>인하대학교 총장상, 수담</span></li>
+          <li><time>2025</time><b>탄소중립 Innovation Academy 팀프로젝트 대상</b><span>인하대학교 총장상, RealGain</span></li>
+          <li><time>2025</time><b>i-MiniProject 대상</b><span>SW중심사업단장상, IssueOne</span></li>
+        </ol>
+        <h3 class="mt-9"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-2.5 5 2.5-1.5-8"/></svg>개인 수상</h3>
+        <ol>
+          <li><time>2026</time><b>UMC 10th Backend 파트 베스트 챌린저</b><span>HomeFit</span></li>
+          <li><time>2025</time><b>KSEB 부트캠프 4기 개인우수상</b><span>한국인공지능·소프트웨어산업협회장상</span></li>
+        </ol>
+        <h3 class="mt-9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>학력과 병역</h3>
+        <ol>
+          <li><time>2027.02 졸업 예정</time><b>인하대학교 전기전자공학부</b></li>
+          <li><time>병역</time><b>공군 병장 만기 전역</b></li>
+        </ol>
+      </div>
+    </div>
 
-      <div class="education-note reveal">
-        <span class="info-icon" aria-hidden="true">🎓</span>
-        <span><strong>인하대학교</strong> 전기전자공학부 · 2027.02 졸업 예정</span>
-      </div>
+    <div id="about" class="story">
+      <p>전기전자공학부에서 C언어를 배우며, 내가 쓴 코드가 실행되어 <b>결과로 나오는 과정</b>에 재미를 느꼈습니다. <br>제대로 배워 보고 싶어 2025년 1월 부트캠프에서 개발을 시작했고, <br>첫 두 달은 주 5일 하루 10시간씩 기초를 다졌습니다.</p>
+      <p>첫 프로젝트에서 팀장을 보며 나도 팀을 이끌어 보고 싶다고 생각했습니다. <br>다음 프로젝트에서는 <b>직접 팀을 꾸려 팀장</b>을 맡았고, <br>예선 21개 팀 중 8개 팀이 오르는 본선에 들어 우수상을 받았습니다.</p>
+      <p class="story-end">도전하는 과정이 없으면 얻는 결과도 없다고 생각합니다.</p>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow reveal">PROJECTS</p>
-      <h2 class="section-title reveal">주요 프로젝트</h2>
+  <section id="experience" class="block" aria-labelledby="experience-title">
+    <p class="kicker">대표 경험</p>
+    <h2 id="experience-title" class="block-title">직접 운영하고, <br>팀에서 서버를 맡은 경험입니다.</h2>
 
-      <div class="projects-grid reveal">
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2025.11 ~ 현재 · 개인 프로젝트 · 1인 기획 · 개발 · 운영</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-memo.png" alt="">메모라이즈 (Memorize) — 암기 학습 웹서비스</h3>
-            </div>
-          </div>
-          <ul class="card-desc">
-            <li>함수 인스턴스마다 별도 커넥션 풀이 생성되는 점을 고려해 <strong>pool_size 1 / max_overflow 2</strong>로 제한하고, 폴링 요청량과 컴퓨트 예산을 계산해 피크 기간 운영 기준 수립</li>
-            <li>React+TypeScript 프론트엔드, FastAPI+PostgreSQL 백엔드, OpenAI 기반 AI 출제 · 채점까지 기획부터 1인으로 개발해 실사용자 대상 운영</li>
-            <li>예산 · 주간 생성 한도 가드레일을 적용해 14일간 AI 시험지 170개를 추정 비용 약 $0.24로 운영</li>
-          </ul>
-          <div class="usage-stats">
-            <div class="usage-stat"><span class="usage-num">481<em>명</em></span><span class="usage-label">전체 회원</span></div>
-            <div class="usage-stat"><span class="usage-num">190<em>명</em></span><span class="usage-label">14일 학습 회원</span></div>
-            <div class="usage-stat"><span class="usage-num">16,496<em>회</em></span><span class="usage-label">14일 학습 완료</span></div>
-            <div class="usage-stat"><span class="usage-num">36<em>명</em></span><span class="usage-label">최고 동시 접속</span></div>
-          </div>
-          <p class="usage-caption">관리자 대시보드 기준 · 전체 회원 2026.08.23 / 운영 지표 08.10 ~ 08.23</p>
-          <div class="card-tech">
-            <span class="tech-tag">React 19.2</span><span class="tech-tag">TypeScript 5.9</span><span class="tech-tag">FastAPI 0.140</span><span class="tech-tag">PostgreSQL(Neon)</span><span class="tech-tag">OpenAI SDK 2.53</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="samuelDialog" aria-haspopup="dialog" aria-controls="samuelDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2026.06 ~ 2026.08 · UMC 10th · 10인 팀 프로젝트 · Backend Team Lead</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-homefit.png" alt="">HomeFit | 청년 주거 · 금융 의사결정 서비스</h3>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge badge-award">🏅 Backend(Node.js) 베스트 챌린저 개인 선정</span>
-            <span class="badge badge-event">부산 BEXCO 데모데이 운영</span>
-          </div>
-          <ul class="card-desc">
-            <li>현장 운영에서 약 5분의 접속 불가와 자동 복구를 경험하고, <strong>ELB 헬스체크 기반 Auto Scaling</strong>과 CloudWatch · RDS 경보 구성을 운영 기록과 함께 정리</li>
-            <li>백엔드 팀장으로 도메인별 API 계약 · PR 우선순위를 관리하고 Android 팀과 테스트 계정 · 예상 결과를 정리해 통합 테스트를 주도</li>
-            <li>공식 출처 기반 6개 단지 · 7개 연동 공고를 Stable Hash + Prisma Upsert로 멱등 Seed화하고 Docker · Testcontainers E2E로 검증</li>
-            <li>Railway 1차 배포를 AWS Terraform 아키텍처로 확장하고, GitHub Actions OIDC CI/CD와 PostgreSQL 18 전체 데이터 이관을 완료</li>
-          </ul>
-          <div class="usage-stats">
-            <div class="usage-stat"><span class="usage-num">6<em>개</em></span><span class="usage-label">검증 단지</span></div>
-            <div class="usage-stat"><span class="usage-num">7<em>건</em></span><span class="usage-label">연동 공고</span></div>
-            <div class="usage-stat"><span class="usage-num">4<em>개</em></span><span class="usage-label">금융상품</span></div>
-            <div class="usage-stat"><span class="usage-num">3<em>개</em></span><span class="usage-label">테스트 계정</span></div>
-          </div>
-          <p class="usage-caption">Android 최종 스모크 테스트 기준 (2026.08)</p>
-          <div class="card-tech">
-            <span class="tech-tag">NestJS 11</span><span class="tech-tag">Node.js 22</span><span class="tech-tag">PostgreSQL 18.4(RDS)</span><span class="tech-tag">Prisma 6</span><span class="tech-tag">Railway</span><span class="tech-tag">Terraform 1.8</span><span class="tech-tag">AWS</span><span class="tech-tag">GitHub Actions</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="homefitDialog" aria-haspopup="dialog" aria-controls="homefitDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2026.09 ~ 진행 중 · 탄소중립 Innovation Academy 7기 · 팀장 · 백엔드 · 배포 담당</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-carbon7.svg" alt="">iClass 연동 AI 학습 비서 — LLM 위키 기반 강의 Q&amp;A</h3>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge badge-event">11월 AWS 배포 예정</span>
-            <span class="badge badge-event">주간 멘토링 · 코드트리 대표</span>
-          </div>
-          <ul class="card-desc">
-            <li>강의 자료 · 녹음 · 학사 정보를 마크다운 위키로 자산화해 <strong>출처와 함께 답하는</strong> AI 학습 비서. 벡터 검색 대신 LLM 위키 구조를 택해 근거 추적과 비용을 함께 잡는 설계</li>
-            <li>전사는 사용자 구독 CLI(Claude Code · Codex) 로컬 연동, 요약은 공용 크레딧으로 분리해 <strong>토큰 비용을 구조로 절감</strong>. 배치 작업은 저탄소 시간대에 예약하고 쉬운 질문은 저가 모델로 라우팅</li>
-            <li>팀장으로 WBS · 주간 멘토링을 운영하고, Spring 백엔드 + Python AI 서비스 분리 구성, DB 스키마 표준화 · 마이그레이션 계획, AWS 배포 · 연동을 담당</li>
-          </ul>
-          <div class="card-tech">
-            <span class="tech-tag">Spring Boot</span><span class="tech-tag">Python</span><span class="tech-tag">AWS</span><span class="tech-tag">Markdown 위키</span><span class="tech-tag">Claude Code</span><span class="tech-tag">Codex</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="carbon7Dialog" aria-haspopup="dialog" aria-controls="carbon7Dialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2026.09 ~ 진행 중 · 개인 프로젝트 · 이지컷 벤치마킹 · Claude Code 활용</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-cutmate.svg" alt="">컷메이트 (Cutmate) — AI 쇼츠 · 영상 편집 스튜디오</h3>
-            </div>
-          </div>
-          <ul class="card-desc">
-            <li>받아쓰기가 단어 시작을 약 0.5초 늦게 적는 경우가 있어 단어 앞머리가 잘리던 문제를, <strong>0.05초 단위 음량 측정</strong>을 함께 보도록 바꿔 해결</li>
-            <li>모든 OpenAI 호출을 작업 · 사용자별로 기록하는 <strong>AI 비용 계기판</strong>으로, 94분 영상 자동 편집 1회 약 799원 중 98%가 받아쓰기임을 확인</li>
-            <li>SQLite 작업 대기열과 재시작 복구, 재시도 때 저장된 받아쓰기 재사용으로 중복 과금을 막고, <strong>사람이 승인한 영상만</strong> YouTube에 업로드</li>
-          </ul>
-          <div class="usage-stats">
-            <div class="usage-stat"><span class="usage-num">66<em>개</em></span><span class="usage-label">자동화 테스트</span></div>
-            <div class="usage-stat"><span class="usage-num">16<em>분</em></span><span class="usage-label">94분 영상 편집본</span></div>
-            <div class="usage-stat"><span class="usage-num">18<em>분</em></span><span class="usage-label">자동 편집 처리</span></div>
-            <div class="usage-stat"><span class="usage-num">799<em>원</em></span><span class="usage-label">1회 AI 비용</span></div>
-          </div>
-          <p class="usage-caption">앱 기록 기준 · 자동 편집 첫 실행 2026.09.27 · 시간 · 비용은 근삿값</p>
-          <div class="card-tech">
-            <span class="tech-tag">FastAPI 0.141</span><span class="tech-tag">SQLite</span><span class="tech-tag">React 19.2</span><span class="tech-tag">TypeScript 7.0</span><span class="tech-tag">Vite 6.4</span><span class="tech-tag">ffmpeg 9.0</span><span class="tech-tag">yt-dlp</span><span class="tech-tag">OpenAI SDK 2.54</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="cutmateDialog" aria-haspopup="dialog" aria-controls="cutmateDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2026.05 ~ 진행 중(출시 전) · 개인 프로젝트 · Codex 하네스 엔지니어링</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-sudam-web.svg" alt="">수담 웹 (SuDam) — 한국수어 초보 학습 서비스</h3>
-            </div>
-          </div>
-          <ul class="card-desc">
-            <li>공공데이터 수어 <strong>11,157건</strong>(일상 3,493 · 전문 7,664)을 dry-run 기본 · 페이지 단위 트랜잭션 · 적재 후 검증 스크립트로 PostgreSQL에 적재</li>
-            <li>전수 감사로 설명란에 영상 URL이 저장된 <strong>7,054건(63%)</strong>과 수집 코드의 원인을 찾아 고치고, 대상 행 백업 · 재확인 후 트랜잭션으로 정정 (재실행 시 추가 변경 0건)</li>
-            <li>퀴즈 정답은 <strong>AES-256-GCM 암호화 토큰</strong>으로만 전달해 서버에서 채점하고, 로그인 없는 익명 학습 기록으로 저장 · 틀린 단어 복습 제공</li>
-          </ul>
-          <div class="usage-stats">
-            <div class="usage-stat"><span class="usage-num">11,157<em>건</em></span><span class="usage-label">수집 수어 데이터</span></div>
-            <div class="usage-stat"><span class="usage-num">7,054<em>건</em></span><span class="usage-label">설명 오류 정정</span></div>
-            <div class="usage-stat"><span class="usage-num">408<em>개</em></span><span class="usage-label">자동화 테스트</span></div>
-            <div class="usage-stat"><span class="usage-num">19<em>단계</em></span><span class="usage-label">phase별 개발</span></div>
-          </div>
-          <p class="usage-caption">개발 기록 기준 (2026.09.10) · 콘텐츠 의미 · 영상 재생 · 이용 조건 검토 후 공개 예정</p>
-          <div class="card-tech">
-            <span class="tech-tag">Next.js 16.2</span><span class="tech-tag">React 19.2</span><span class="tech-tag">TypeScript 6.0</span><span class="tech-tag">Prisma 6.19</span><span class="tech-tag">PostgreSQL(Supabase)</span><span class="tech-tag">pg_trgm</span><span class="tech-tag">Vitest 4.1</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="sudamWebDialog" aria-haspopup="dialog" aria-controls="sudamWebDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2025.07 ~ 2025.09 · 7인 팀 프로젝트 · 팀장</p>
-              <h3 class="card-title"><img class="card-title-icon" src="assets/icon-sudam.png" alt="">수담(手談) | 실시간 양방향 수어 인식 · 번역 서비스</h3>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge badge-award">🏆 KSEB 팀 프로젝트 우수상</span>
-            <span class="badge badge-award">🏆 오픈소스 SW 페스티벌 최우수상 (인하대 총장상)</span>
-          </div>
-          <ul class="card-desc">
-            <li>JPEG 프레임을 MediaPipe로 처리해 <strong>10프레임 × 194차원 텐서</strong>로 변환하고, 라벨 · 신뢰도 · 상위 후보를 반환하는 FastAPI · Docker 추론 API 구현</li>
-            <li>학습에 없던 <strong>샘플별 정규화를 실시간 예측 스크립트에서 제거</strong>해 학습 · 추론 입력 스케일을 일치시켜 전처리 불일치 해결</li>
-            <li>타이핑 · 휴대전화 사용을 none으로 묶는 학습 로직 추가. 예측 스크립트의 <strong>신뢰도 임계값 · 3회 연속 일치 · 중복 누적 방지</strong>로 비수어 동작 오탐과 중복 출력 제어</li>
-          </ul>
-          <div class="card-tech">
-            <span class="tech-tag">Python 3.10</span><span class="tech-tag">MediaPipe 0.10</span><span class="tech-tag">TensorFlow 2.13</span><span class="tech-tag">FastAPI 0.110</span><span class="tech-tag">Docker</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="sudamDialog" aria-haspopup="dialog" aria-controls="sudamDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2026 ~ · 팀 프로젝트 · Backend 담당</p>
-              <h3 class="card-title">🌱 GreenBrain(아노익시) | AI 기반 탄소중립 실천 웹서비스</h3>
-            </div>
-          </div>
-          <ul class="card-desc">
-            <li>온보딩 정보 기반 챌린지 인증 사진 업로드 · 피드 공유 · 토큰 보상으로 이어지는 서비스의 FastAPI+PostgreSQL+Supabase Storage 백엔드 개발</li>
-          </ul>
-          <div class="card-tech">
-            <span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Supabase</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="greenbrainDialog" aria-haspopup="dialog" aria-controls="greenbrainDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2025.09 ~ 2025.12 · 기업 연계 프로젝트</p>
-              <h3 class="card-title">🏭 RealGain | 산업 데이터 기반 이상탐지 AI</h3>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge badge-award">🏆 탄소중립 Innovation Academy 5기 대상 (1위)</span>
-          </div>
-          <ul class="card-desc">
-            <li>산업 설비 진동 데이터를 Orbit 이미지로 변환해 torchvision 기반 ResNet18로 정상/비정상을 분류하고 Grad-CAM으로 판단 근거를 시각화</li>
-            <li>CLI 기반 --json/--show_cam 옵션으로 백엔드 연동용 추론 모듈을 구성하고 Precision · Recall · F1 기반 평가 체계 구축</li>
-          </ul>
-          <div class="card-tech">
-            <span class="tech-tag">Python 3.10</span><span class="tech-tag">PyTorch 2.8</span><span class="tech-tag">torchvision 0.23</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">Pandas 2.2</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="realgainDialog" aria-haspopup="dialog" aria-controls="realgainDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
-        <article class="project-card">
-          <div class="card-head">
-            <div>
-              <p class="card-period">2025.03 ~ 2025.06 · 팀 프로젝트 · AI/BE 담당</p>
-              <h3 class="card-title">📰 IssueOne | AI 개인 맞춤 뉴스 요약 서비스</h3>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge badge-award">🏆 KSEB 미니프로젝트 대상 (1위)</span>
-          </div>
-          <ul class="card-desc">
-            <li>RSS 수집 → 정제 → 요약 → 응답 파이프라인을 FastAPI+SQLite로 구현</li>
-            <li>KoBART 로컬 추론을 HuggingFace/OpenAI API 연계로 전환해 메모리 제약 배포 환경 문제 해결</li>
-          </ul>
-          <div class="card-tech">
-            <span class="tech-tag">FastAPI</span><span class="tech-tag">SQLite</span><span class="tech-tag">HuggingFace API</span><span class="tech-tag">OpenAI API</span>
-          </div>
-          <button class="card-more card-more-dialog" type="button" data-project-dialog="issueoneDialog" aria-haspopup="dialog" aria-controls="issueoneDialog">
-            <span class="card-more-label">자세히 보기</span>
-            <svg class="card-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-        </article>
-
+    <p class="divider"><span>실사용 서비스 운영</span></p>
+    <article id="memorize" class="exp" aria-labelledby="memorize-title">
+      <p class="exp-date"><time>2025.11</time><span>운영 중</span></p>
+      <div class="exp-body">
+        <h3 id="memorize-title">메모라이즈</h3>
+        <p class="exp-line">서비스가 멈춘 뒤, 요청 수를 세어 운영 기준을 숫자로 만들었습니다.</p>
+        <p class="exp-role">기획, 개발, 운영 1인 · 회원 481명 (2026.12.01 기준)</p>
+        <div class="exp-card">
+          <figure class="exp-shot"><img src="assets/projects/memorize/exam-builder.webp" width="1600" height="1071" alt="메모라이즈의 내 시험 만들기 화면. 범위, 유형, 문항 수를 고른다" loading="lazy" decoding="async"></figure>
+          <dl class="exp-stack">
+            <div><dt>Frontend</dt><dd>React 19.2</dd><dd>TypeScript 5.9</dd><dd>Vite 7.2</dd></div>
+            <div><dt>Backend</dt><dd>FastAPI 0.140</dd><dd>SQLAlchemy 2.0</dd><dd>Alembic 1.18</dd><dd>PostgreSQL (Neon)</dd><dd>OpenAI SDK 2.53</dd></div>
+            <div><dt>Test &amp; Infra</dt><dd>pytest 8.3</dd><dd>Vercel</dd></div>
+          </dl>
+        </div>
+        <ul class="exp-points">
+          <li>무료 DB 한도를 넘겨 서비스가 멈춘 뒤, 화면이 보내는 요청을 전부 세어 한 사람이 한 시간에 <b>약 270회</b>를 보낸다는 것을 찾았습니다.</li>
+          <li>동시접속 100~300명이면 월 예산이 <b>6일</b> 만에 바닥난다는 계산으로, 사용량 <b>70~80%</b>에서 플랜을 바꾸는 기준을 세우고 서버 인스턴스마다 DB 연결을 최대 3개로 묶었습니다.</li>
+          <li>AI 비용은 <b>$6 주의, $8 절약, $9 중지</b>로 단계를 나누고, 한 사람이 일주일에 만들 수 있는 횟수도 정했습니다.</li>
+          <li>자동화 테스트 <b>3,514개</b> (pytest 1,259 + 프론트 2,255, 2026.11)</li>
+        </ul>
+        <a class="exp-more" href="memorize.html" aria-label="메모라이즈 과정 자세히 보기"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>자세히 보기</a>
       </div>
+    </article>
 
-      <h3 id="other-projects" class="sub-heading reveal">그 외 프로젝트</h3>
-      <div class="other-projects-grid reveal">
+    <p class="divider"><span>팀 프로젝트</span></p>
+    <article id="astra" class="exp" aria-labelledby="astra-title">
+      <p class="exp-date"><time>2026.09</time><span>2026.12</span></p>
+      <div class="exp-body">
+        <h3 id="astra-title">Astra</h3>
+        <p class="exp-line">근거가 없으면 없다고 답하는 학교 AI 챗봇의 백엔드를 만들었습니다.</p>
+        <p class="exp-role">3인 팀 팀장, 백엔드 · 탄소중립 Innovation Academy 7기</p>
+        <div class="exp-card">
+          <figure class="exp-shot"><img class="object-left-top" src="assets/projects/astra/answer.webp" width="1366" height="664" alt="Astra 대화 화면. 왼쪽 답변의 문장마다 근거 번호가 붙어 있고, 오른쪽에는 근거가 된 강의 자료의 해당 쪽이 같은 부분을 강조한 채 열려 있다" loading="lazy" decoding="async"></figure>
+          <dl class="exp-stack">
+            <div><dt>Backend</dt><dd>Java 21</dd><dd>Spring Boot 4.1</dd><dd>JPA</dd><dd>Flyway</dd><dd>PostgreSQL 17</dd></div>
+            <div><dt>AI 서비스</dt><dd>FastAPI 0.142</dd></div>
+            <div><dt>Test &amp; Infra</dt><dd>Testcontainers</dd><dd>Docker Compose</dd><dd>Caddy</dd></div>
+          </dl>
+        </div>
+        <ul class="exp-points">
+          <li>답에는 근거가 된 위키 문서를 출처로 붙이고, 근거를 찾지 못하면 지어내지 않고 <b>“근거 없음”</b>으로 답하도록 응답 형식을 직접 정하고 구현했습니다.</li>
+          <li>AI 서비스가 쓰는 DB 역할을 따로 만들어 <b>최소 권한</b>만 줬습니다.</li>
+          <li>자료를 올리면 위키를 만드는 작업으로 이어지게 연결했고, 대화에는 최근 대화와 개인 일정을 함께 넘깁니다.</li>
+          <li>백엔드 테스트 <b>370개</b>, 백엔드 커밋 158개의 대부분 (2026.11.25 기준)</li>
+        </ul>
+        <p class="exp-status">2026년 12월 최종 발표를 앞두고 있습니다. 결과는 아직 없습니다.</p>
+        <a class="exp-more" href="astra.html" aria-label="Astra 과정 자세히 보기"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>자세히 보기</a>
+      </div>
+    </article>
 
-        <article class="other-card">
-          <div class="other-card-top">
-            <h4>⏱️ FocusLink</h4>
-            <span class="status-dot" title="1인 개발"></span>
-          </div>
-          <p class="other-period">2026 ~ · 1인 개발 · 서버 + Android</p>
-          <p class="other-desc">공부 집중 관리 Android 앱. FastAPI 백엔드와 Compose 기반 Android 클라이언트를 함께 개발했습니다.</p>
-          <div class="card-tech"><span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">SQLAlchemy</span><span class="tech-tag">Docker</span></div>
-        </article>
+    <article id="homefit" class="exp" aria-labelledby="homefit-title">
+      <p class="exp-date"><time>2026.06</time><span>2026.08</span></p>
+      <div class="exp-body">
+        <h3 id="homefit-title">HomeFit</h3>
+        <p class="exp-line">응답 없는 서버가 자동으로 교체되도록 미리 코드로 구성해 두었습니다.</p>
+        <p class="exp-role">10인 팀 백엔드 팀장, 공고 영역 · UMC 10th · 백엔드 커밋 52개 중 30개</p>
+        <div class="exp-card">
+          <figure class="exp-shot"><img src="assets/homefit/demo/bexco-booth.webp" width="1400" height="978" alt="부산 BEXCO HomeFit 부스에서 방문자들이 서비스를 써 보는 모습" loading="lazy" decoding="async"></figure>
+          <dl class="exp-stack">
+            <div><dt>Backend</dt><dd>NestJS 11</dd><dd>Node.js 22</dd><dd>TypeScript 5.8</dd><dd>Prisma 6</dd><dd>PostgreSQL 18</dd></div>
+            <div><dt>Test</dt><dd>Jest 29</dd><dd>Testcontainers 12</dd></div>
+            <div><dt>Infra</dt><dd>AWS</dd><dd>Terraform 1.8</dd></div>
+          </dl>
+        </div>
+        <ul class="exp-points">
+          <li>데모데이 9일 전에 응답 없는 서버를 자동으로 교체하는 기준과 이상 징후 경보를 <b>Terraform 코드</b>로 넣어 두었습니다.</li>
+          <li>현장에서 약 <b>5분</b> 동안 접속이 끊겼을 때 따로 손대지 않았는데 돌아왔습니다. 그날 본 것과 추측을 나눠 적고, 다음에 대조할 지표를 정리했습니다.</li>
+          <li>공식 출처의 공고 데이터를 몇 번을 다시 넣어도 <b>중복이 0건</b>이 되도록 만들고, Testcontainers로 실제 DB를 띄워 처음부터 끝까지 테스트했습니다.</li>
+          <li>API 약속을 문서로 정리하고 테스트 계정을 만들어 Android 앱과의 통합 테스트를 이끌었습니다.</li>
+        </ul>
+        <p class="exp-status">UMC 10th Backend 파트 베스트 챌린저에 선정됐습니다.</p>
+        <a class="exp-more" href="homefit.html" aria-label="HomeFit 과정 자세히 보기"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>자세히 보기</a>
+      </div>
+    </article>
 
-        <article class="other-card">
-          <div class="other-card-top">
-            <h4>🎯 CueKit</h4>
-            <span class="status-dot" title="개발 중"></span>
-          </div>
-          <p class="other-period">2026 ~ · 개인 MVP 개발 중</p>
-          <p class="other-desc">AI 기반 퀴즈 생성 · QR 라이브 룸 SaaS. AI로 퀴즈를 생성하고 QR로 실시간 참여 룸을 여는 인터랙티브 플랫폼입니다.</p>
-          <div class="card-tech"><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">shadcn/ui</span><span class="tech-tag">TailwindCSS</span></div>
-        </article>
+    <article id="sudam" class="exp" aria-labelledby="sudam-title">
+      <p class="exp-date"><time>2025.07</time><span>2025.08</span></p>
+      <div class="exp-body">
+        <h3 id="sudam-title">수담</h3>
+        <p class="exp-line">직접 팀을 꾸려 이끌면서, 수어 인식 모델과 추론 서버를 맡았습니다.</p>
+        <p class="exp-role">7인 팀 팀장, AI 파트 · KSEB 부트캠프 4기, 신세계 I&amp;C 산학협력 · AI 저장소 커밋 193개 중 111개</p>
+        <div class="exp-card">
+          <figure class="exp-shot"><img src="assets/projects/sudam/award.webp" width="1447" height="1500" style="object-position: 50% 62%" alt="K-Softvation Showcase 무대에서 수담 팀 7명이 우수상 팻말을 들고 있는 사진" loading="lazy" decoding="async"></figure>
+          <dl class="exp-stack">
+            <div><dt>Server</dt><dd>FastAPI 0.110</dd><dd>Python 3.10</dd><dd>Uvicorn 0.27</dd></div>
+            <div><dt>AI</dt><dd>TensorFlow 2.13</dd><dd>MediaPipe 0.10</dd></div>
+            <div><dt>Infra</dt><dd>Docker</dd></div>
+          </dl>
+        </div>
+        <ul class="exp-points">
+          <li>수어 봉사를 하며 번역기를 만들어 보고 싶었습니다. 교수님께 자문을 구하고 데이터를 직접 쌓아 LSTM과 CNN 학습부터 해 봤습니다.</li>
+          <li>주제를 설명하며 부트캠프 수강생을 한 명씩 모아 <b>7인 팀</b>을 꾸렸습니다. 화면, 서버, AI로 나누고 각 파트를 다시 세부 작업으로 나누자고 제안했고, Notion 칸반 보드와 WBS로 일정을 맞춰 갔습니다.</li>
+          <li>라벨을 처음부터 많이 학습하자는 의견과 적게 시작해 넓혀 가자는 의견이 부딪혔을 때 두 의견을 조율해 진행했습니다.</li>
+          <li>MediaPipe로 손과 상체의 좌표 <b>194개</b>를 뽑는 전처리와, 사용자 세션마다 <b>10프레임</b>을 모아 예측하는 FastAPI 추론 서버를 만들었습니다.</li>
+          <li>신세계 I&amp;C 멘토의 피드백을 받아, 회사에 다니는 심사위원이 이 서비스를 왜 써야 하는지 납득할 수 있도록 기획을 다시 다듬었습니다.</li>
+        </ul>
+        <p class="exp-status">K-Softvation Showcase 우수상(정보통신기획평가원장상)과 오픈소스SW 페스티벌 최우수상(인하대학교 총장상)을 받았습니다.</p>
+        <a class="exp-more" href="https://github.com/KSEB-MEGA-CREW/AI" aria-label="수담 AI 저장소 보기"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>저장소 보기</a>
+      </div>
+    </article>
 
-        <article class="other-card">
-          <div class="other-card-top">
-            <h4>🚗 단체 차량 운영 웹시스템</h4>
-            <span class="status-dot" title="실운영"></span>
-          </div>
-          <p class="other-period">2026 · 1인 개발 · 실운영</p>
-          <p class="other-desc">차량 운행 일정과 주차 위치를 관리하는 웹 시스템을 기획부터 개발까지 담당해 실제 운영 중입니다.</p>
-          <div class="card-tech"><span class="tech-tag">Next.js</span><span class="tech-tag">React</span><span class="tech-tag">TailwindCSS</span></div>
-        </article>
-
-        <article class="other-card">
-          <div class="other-card-top">
-            <h4>🐝 꿀단지 레이스</h4>
-            <span class="status-dot" title="실운영"></span>
-          </div>
-          <p class="other-period">2026 · 3인 팀 · 실운영</p>
-          <p class="other-desc">독서 캠페인 진행 상황을 실시간 레이스로 시각화하는 대항전 게임 서비스입니다.</p>
-          <div class="card-tech"><span class="tech-tag">React</span><span class="tech-tag">Firebase</span><span class="tech-tag">Firestore</span></div>
-        </article>
-
-        <article class="other-card">
-          <div class="other-card-top">
-            <h4>🤟 봉사 공동체 통합 관리</h4>
-            <span class="status-dot" title="실운영"></span>
-          </div>
-          <p class="other-period">2026 · 1인 개발 · 실운영</p>
-          <p class="other-desc">청각장애인 봉사 공동체의 출석, 수어교실, 당번 일정을 통합 관리하는 서비스입니다.</p>
-          <div class="card-tech"><span class="tech-tag">React</span><span class="tech-tag">Firebase</span><span class="tech-tag">ExcelJS</span></div>
-        </article>
-
+    <p class="divider" id="more"><span>그 외 만든 것</span></p>
+    <div class="lists lists-3">
+      <div>
+        <h3>AI 도구</h3>
+        <ol>
+          <li><b>컷메이트</b><span>긴 영상에서 쇼츠 후보와 편집본을 만드는 도구입니다. 유료 기능을 누르기 전에 예상 금액을 원화로 보여 줍니다. 94분 영상 한 번에 약 799원이 들고 그중 98%가 받아쓰기라는 것을 재서 확인했습니다.</span></li>
+          <li><b>가사 자막 영상 앱</b><span>음원에 가사를 맞춰 자막 영상을 만듭니다. 1초 넘게 어긋난 줄을 87개에서 71개로 줄였습니다.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>봉사 단체가 쓰는 앱</h3>
+        <ol>
+          <li><b>출석과 좌석 운영 앱</b><span>청각장애인 봉사 공동체의 운영 구성원 105명이 씁니다. 보안 규칙을 테스트하고 매일 자동으로 백업합니다.</span></li>
+          <li><b>행사 실시간 점수판</b><span>참가자 대부분이 농인이어서 소리에 기대지 않고 진행되도록 설계했습니다.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>2025년 팀 프로젝트</h3>
+        <ol>
+          <li><b>RealGain</b><span>산업 설비 데이터로 이상을 찾는 AI. 기업 연계 프로젝트에서 AI/HW 파트를 맡았습니다.</span></li>
+          <li><b>IssueOne</b><span>AI 뉴스 요약 서비스. 수집부터 요약까지의 처리 흐름과 백엔드를 맡았습니다.</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- EVIDENCE -->
-  <section id="evidence" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">EVIDENCE</p>
-      <h2 class="section-title reveal">운영 · 협업 증빙</h2>
-      <p class="section-lead reveal">말이 아니라 실제 산출물로 보여드립니다. 각 항목은 해당 프로젝트 상세로 이어집니다.</p>
-
-      <div class="evidence-grid reveal">
-        <article class="evidence-card">
-          <figure class="evidence-media">
-            <img src="assets/projects/samuel/main.webp" alt="메모라이즈 학습 모드와 과정 선택 화면" loading="lazy" decoding="async">
-          </figure>
-          <div class="evidence-body">
-            <p class="evidence-tag">트래픽 · 비용 운영 · 메모라이즈</p>
-            <h3>피크 전에 숫자를 먼저 계산했습니다</h3>
-            <p>폴링 주기(배지 30초 · 알림 30초 · heartbeat 2분)를 전수 조사해 1인당 시간당 약 270회 요청을 산출했고, 동시접속 100~300명 시나리오에서 월 100 CU-hour 예산이 6일 만에 소진됨을 확인해 사용량 70~80%를 플랜 전환 기준으로 세웠습니다. AI 시험지 170개는 추정 비용 약 $0.24로 운영했습니다.</p>
-            <button class="evidence-link" type="button" data-project-dialog="samuelDialog" aria-haspopup="dialog" aria-controls="samuelDialog">프로젝트 보기 →</button>
-          </div>
-        </article>
-
-        <article class="evidence-card">
-          <figure class="evidence-media">
-            <img src="assets/homefit/architecture/homefit-aws-production.webp" alt="HomeFit AWS 운영 아키텍처 다이어그램" loading="lazy" decoding="async">
-          </figure>
-          <div class="evidence-body">
-            <p class="evidence-tag">장애 대응 · 인프라 · HomeFit</p>
-            <h3>관측한 것과 코드로 보장하는 것을 구분해 기록했습니다</h3>
-            <p>현장 운영 중 약 5분의 접속 불가를 겪은 뒤, ALB 30초 간격 · 연속 3회 실패 기준의 ELB 헬스체크로 ASG가 인스턴스를 자동 교체하도록 Terraform에 정의하고 ALB 5XX · RDS 커넥션 · CPUCreditBalance 경보를 코드로 관리했습니다. 원인은 단정하지 않고 관측 사실만 남겼습니다.</p>
-            <button class="evidence-link" type="button" data-project-dialog="homefitDialog" aria-haspopup="dialog" aria-controls="homefitDialog">프로젝트 보기 →</button>
-          </div>
-        </article>
-
-        <article class="evidence-card">
-          <figure class="evidence-media">
-            <img src="assets/homefit/demo/homefit-team-bexco.webp" alt="부산 BEXCO HomeFit 부스 앞에서 촬영한 기획, 디자인, Android, Backend 팀 단체사진" loading="lazy" decoding="async">
-          </figure>
-          <div class="evidence-body">
-            <p class="evidence-tag">협업 · 리딩 · 10인 팀</p>
-            <h3>계약을 먼저 동결하고, 테스트 계정으로 통합을 끝냈습니다</h3>
-            <p>백엔드 팀장으로 공통 응답 · 오류 규칙을 동결하고 PR 우선순위를 조율했습니다. 적격 · 탈락 · 프로필 미입력 계정 3개의 예상 결과를 도메인 담당자와 미리 정리해 Android 최종 스모크 테스트를 주도했고, 데모 종료 후 백업과 과금 리소스 회수까지 마쳤습니다. 팀장 경험은 KSEB 7인 팀, HomeFit, 탄소중립 7기까지 3회입니다.</p>
-            <button class="evidence-link" type="button" data-project-dialog="homefitDialog" aria-haspopup="dialog" aria-controls="homefitDialog">프로젝트 보기 →</button>
-          </div>
-        </article>
-
-        <article class="evidence-card">
-          <figure class="evidence-media">
-            <img src="assets/homefit/architecture/notice-data-flow.webp" alt="HomeFit 공고 수집 데이터 흐름 다이어그램" loading="lazy" decoding="async">
-          </figure>
-          <div class="evidence-body">
-            <p class="evidence-tag">일관성 · 재발 방지 · 세 프로젝트</p>
-            <h3>한 번 고친 것은 다시 깨지지 않게 묶어 둡니다</h3>
-            <p>공고 수집은 Stable Hash + Upsert로 재실행해도 중복이 없고, 수담 웹의 7,054건 정정은 백업 · 해시 검증 후 한 트랜잭션으로 반영해 재실행 시 추가 변경 0건을 확인했습니다. 메모라이즈 pytest 1,259개 · 프론트 2,255개를 회귀 기준으로 유지하고, AI 코딩 도구는 AGENTS.md와 phase별 완료 기준(typecheck · lint · 테스트 · 빌드) 안에서만 씁니다.</p>
-            <button class="evidence-link" type="button" data-project-dialog="sudamWebDialog" aria-haspopup="dialog" aria-controls="sudamWebDialog">프로젝트 보기 →</button>
-          </div>
-        </article>
-      </div>
+  <section id="strengths" class="block" aria-labelledby="strengths-title">
+    <p class="kicker">핵심 역량</p>
+    <h2 id="strengths-title" class="block-title">멈추지 않게 기준을 세우고, <br>그 기준을 코드와 문서로 남깁니다.</h2>
+    <div class="cards">
+      <details name="strength" open>
+        <summary><i>1</i><span>운영</span></summary>
+        <div class="card-body">
+          <img src="assets/projects/memorize/trend.webp" width="1600" height="530" alt="메모라이즈 관리자 화면의 방문·학습 추이 그래프" loading="lazy" decoding="async">
+          <p>메모라이즈가 무료 DB 한도를 넘겨 멈췄을 때, 화면이 보내는 요청을 전부 세어 <b>어디에서 한도를 쓰는지</b>부터 확인했습니다.</p>
+          <p>그 수로 월 예산이 며칠 만에 바닥나는지 계산하고, 플랜을 바꿀 시점과 AI 비용의 단계별 한도를 <b>숫자로</b> 정했습니다.</p>
+          <h3><i>1</i>사용량을 세어 한도를 숫자로 정합니다</h3>
+        </div>
+      </details>
+      <details name="strength">
+        <summary><i>2</i><span>설계</span></summary>
+        <div class="card-body">
+          <img src="assets/projects/astra/answer.webp" width="1366" height="664" alt="Astra 대화 화면. 답변 문장마다 근거 번호가 붙어 있다" loading="lazy" decoding="async">
+          <p>Astra에서 AI 서비스가 쓰는 DB 역할을 따로 만들어 <b>필요한 권한만</b> 줬습니다.</p>
+          <p>출처를 붙이고, 근거가 없으면 “근거 없음”으로 답하는 <b>응답 형식</b>을 직접 정하고 구현했습니다. 화면과 API 서버는 이 형식에 맞춰 움직입니다.</p>
+          <h3><i>2</i>권한과 응답 형식을 먼저 정합니다</h3>
+        </div>
+      </details>
+      <details name="strength">
+        <summary><i>3</i><span>인프라</span></summary>
+        <div class="card-body">
+          <img src="assets/homefit/architecture/homefit-aws-production.webp" width="1536" height="1024" alt="HomeFit AWS 구성 그림" loading="lazy" decoding="async">
+          <p>HomeFit 데모데이 9일 전에, 로드밸런서가 30초마다 서버 상태를 확인해 3번 연속 실패하면 <b>서버를 교체</b>하도록 Terraform에 적었습니다.</p>
+          <p>서버, 로드밸런서, DB, 경보가 모두 코드로 남아 <b>누구나 같은 환경을 다시 만들 수</b> 있습니다.</p>
+          <h3><i>3</i>장애에 대비한 기준을 코드로 남깁니다</h3>
+        </div>
+      </details>
+      <details name="strength">
+        <summary><i>4</i><span>협업</span></summary>
+        <div class="card-body">
+          <img src="assets/homefit/demo/homefit-team-bexco.webp" width="1400" height="1057" alt="부산 BEXCO 데모데이 HomeFit 부스 앞의 팀 단체 사진" loading="lazy" decoding="async">
+          <p>Astra에서는 녹음, 요약, 알림까지 한꺼번에 넣으려던 기획을 <b>자료 가져오기, 위키, 챗봇</b>으로 좁혔습니다.</p>
+          <p>HomeFit에서는 API 약속을 문서로 정리하고 테스트 계정을 만들어 Android 앱과의 <b>통합 테스트</b>를 이끌었습니다. 수담에서는 직접 팀을 꾸려 7인 팀의 팀장을 맡았습니다.</p>
+          <h3><i>4</i>범위를 좁히고 약속을 문서로 맞춥니다</h3>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow reveal">TECH STACK</p>
-      <h2 class="section-title reveal">기술 스택</h2>
-      <p class="section-lead reveal">주력은 백엔드이고, 화면 · 인프라 · AI 연동까지 직접 다룹니다.</p>
-
-      <div class="skills-grid reveal">
-        <div class="skill-card">
-          <h3 class="skill-title">Backend<span class="skill-badge">주력</span></h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/fastapi/009688" alt="" loading="lazy" onerror="this.remove()"><span>FastAPI 0.140</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/nodedotjs/339933" alt="" loading="lazy" onerror="this.remove()"><span>Node.js 22</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/express/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Express</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/nestjs/E0234E" alt="" loading="lazy" onerror="this.remove()"><span>NestJS 11</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/pytest/0A9EDC" alt="" loading="lazy" onerror="this.remove()"><span>pytest 8.3</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/jest/C21325" alt="" loading="lazy" onerror="this.remove()"><span>Jest 29</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/vitest/6E9F18" alt="" loading="lazy" onerror="this.remove()"><span>Vitest 4.1</span></li>
-            <li class="chip"><span class="chip-icon chip-icon-symbol" aria-hidden="true">🕷</span><span>Supertest</span></li>
-            <li class="chip"><img class="chip-icon" src="assets/tech/testcontainers.png" alt="" loading="lazy"><span>Testcontainers 12</span></li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3 class="skill-title">Database / Infra</h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" loading="lazy" onerror="this.remove()"><span>PostgreSQL 18</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/sqlite/003B57" alt="" loading="lazy" onerror="this.remove()"><span>SQLite</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/sqlalchemy/D71F00" alt="" loading="lazy" onerror="this.remove()"><span>SQLAlchemy 2.0</span></li>
-            <li class="chip"><span class="chip-icon chip-icon-symbol" aria-hidden="true">⚗</span><span>Alembic</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/prisma/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Prisma 6</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" onerror="this.remove()"><span>Docker</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" loading="lazy" onerror="this.remove()"><span>Supabase</span></li>
-            <li class="chip"><img class="chip-icon chip-icon-wide" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" loading="lazy" onerror="this.remove()"><span>AWS</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/terraform/844FBA" alt="" loading="lazy" onerror="this.remove()"><span>Terraform 1.8</span></li>
-            <li class="chip"><span class="chip-icon chip-icon-symbol" aria-hidden="true">☁</span><span>CloudWatch</span></li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3 class="skill-title">Frontend</h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/react/61DAFB" alt="" loading="lazy" onerror="this.remove()"><span>React 19.2</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/nextdotjs/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Next.js 16.2</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/vite/646CFF" alt="" loading="lazy" onerror="this.remove()"><span>Vite 7.2</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/tailwindcss/38BDF8" alt="" loading="lazy" onerror="this.remove()"><span>TailwindCSS</span></li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3 class="skill-title">AI / Data</h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt="" loading="lazy" onerror="this.remove()"><span>TensorFlow 2.13</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/pandas/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Pandas 2.2</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/numpy/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>NumPy</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/opencv/5C3EE8" alt="" loading="lazy" onerror="this.remove()"><span>OpenCV</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/mediapipe/0097A7" alt="" loading="lazy" onerror="this.remove()"><span>MediaPipe 0.10</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" loading="lazy" onerror="this.remove()"><span>HuggingFace API</span></li>
-            <li class="chip"><img class="chip-icon chip-icon-monochrome" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt="" loading="lazy" onerror="this.remove()"><span>OpenAI SDK 2.53</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/pytorch/EE4C2C" alt="" loading="lazy" onerror="this.remove()"><span>PyTorch 2.8</span></li>
-            <li class="chip"><span class="chip-icon chip-icon-symbol" aria-hidden="true">🔥</span><span>torchvision 0.23</span></li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3 class="skill-title">Language</h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="" loading="lazy" onerror="this.remove()"><span>Python 3.10+</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/typescript/3178C6" alt="" loading="lazy" onerror="this.remove()"><span>TypeScript 5.9</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" loading="lazy" onerror="this.remove()"><span>JavaScript</span></li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3 class="skill-title">Tools</h3>
-          <ul class="chip-list">
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/git/F05032" alt="" loading="lazy" onerror="this.remove()"><span>Git</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/github/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>GitHub</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/vercel/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Vercel</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/railway/9aa3b2" alt="" loading="lazy" onerror="this.remove()"><span>Railway</span></li>
-            <li class="chip"><img class="chip-icon" src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" loading="lazy" onerror="this.remove()"><span>GitHub Actions</span></li>
-          </ul>
-        </div>
-      </div>
+  <section id="awards" class="block" aria-labelledby="awards-title">
+    <p class="kicker">수상</p>
+    <h2 id="awards-title" class="block-title">팀 프로젝트 상 4개와 개인 상 2개입니다.</h2>
+    <div class="award-photos">
+      <figure><img src="assets/homefit/recognition/umc10-best-challenger.webp" width="1200" height="1079" alt="UMC 데모데이 무대에서 베스트 챌린저로 호명된 장면" loading="lazy" decoding="async"><figcaption>UMC 10th 베스트 챌린저<small>2026</small></figcaption></figure>
+      <figure><img src="assets/projects/realgain/award.webp" width="1800" height="1350" alt="탄소중립 Innovation Academy 대상 시상 장면" loading="lazy" decoding="async"><figcaption>탄소중립 Innovation Academy 대상<small>2025</small></figcaption></figure>
+      <figure><img src="assets/projects/sudam/opensource-award.webp" width="1350" height="1800" alt="오픈소스SW 페스티벌 시상식에서 최우수상 팻말을 든 사진" loading="lazy" decoding="async"><figcaption>오픈소스SW 페스티벌 최우수상<small>2025</small></figcaption></figure>
+      <figure><img src="assets/projects/sudam/award.webp" width="1447" height="1500" alt="K-Softvation Showcase 무대에서 우수상 팻말을 든 팀 사진" loading="lazy" decoding="async"><figcaption>K-Softvation Showcase 우수상<small>2025</small></figcaption></figure>
+      <figure><img src="assets/projects/issueone/team-award.webp" width="1800" height="1350" alt="i-MiniProject 대상 팻말을 든 팀 사진" loading="lazy" decoding="async"><figcaption>i-MiniProject 대상<small>2025</small></figcaption></figure>
+      <figure><img src="assets/awards/kseb-excellent-trainee.webp" width="768" height="850" alt="KSEB 부트캠프 시상식에서 개인우수상을 받는 장면" loading="lazy" decoding="async"><figcaption>KSEB 부트캠프 개인우수상<small>2025</small></figcaption></figure>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">EXPERIENCE</p>
-      <h2 class="section-title reveal">경험 · 활동</h2>
-
-      <div class="timeline reveal">
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2026.09 ~ 진행 중</p>
-            <h3 class="timeline-title">탄소중립 Innovation Academy 7기 · 팀장</h3>
-            <ul class="timeline-list">
-              <li>iClass 연동 LLM 위키 AI 학습 비서를 팀장으로 이끌며 WBS 관리, 주간 멘토링(코드트리 대표) 운영, 백엔드 · 배포 · 연동 담당</li>
-              <li>Spring 백엔드 + Python AI 분리 구성, 구독 CLI 로컬 연동으로 토큰 비용 절감 설계, 11월 AWS 배포 예정</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2026.03 ~ 2026.08</p>
-            <h3 class="timeline-title">UMC 10th – Backend(Node.js) 파트 챌린저</h3>
-            <ul class="timeline-list">
-              <li>주차별 Node.js 미션을 완주하고, HomeFit 백엔드 팀장으로 도메인별 API 계약 · PR · Android 연동 일정을 조율</li>
-              <li>NestJS · Prisma 기반 개발에서 Railway 배포, AWS Terraform · GitHub Actions OIDC · RDS 데이터 이관까지 서비스 생명주기를 경험</li>
-              <li>2026.08.22 부산 BEXCO 데모데이에서 방문자 대상 HomeFit 서비스를 운영</li>
-            </ul>
-            <p class="callout">🏅 프로젝트 리딩과 UMC 활동 성과를 인정받아 <strong>UMC 10th Backend(Node.js) 파트 베스트 챌린저</strong>로 개인 선정되었습니다.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2025.09 ~ 2025.12</p>
-            <h3 class="timeline-title">🏆 탄소중립 Innovation Academy 5기 · 기업연계 프로젝트</h3>
-            <ul class="timeline-list">
-              <li>산업 설비 진동 · orbit 데이터를 Orbit 이미지로 변환해 ResNet18로 정상/비정상을 분류하는 이상탐지 AI를 AI/HW 파트로 개발</li>
-              <li>Grad-CAM으로 판단 근거를 시각화하고, CLI 기반 --json/--show_cam 옵션으로 백엔드 연동용 추론 모듈 구성</li>
-            </ul>
-            <p class="callout">💡 산업 데이터 기반 AI 모델 개발과 결과 해석 과정을 실전 프로젝트로 경험했고, 그 결과 <strong>대상(1위)</strong>을 수상했습니다.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2025.09 ~ 2025.10</p>
-            <h3 class="timeline-title">🏅 오픈소스 SW 페스티벌 · 인하대학교 총장상</h3>
-            <ul class="timeline-list">
-              <li>수담(手談) 실시간 양방향 수어 인식 · 번역 서비스로 교내 오픈소스 SW 페스티벌 출전</li>
-              <li>공개 SW 생태계 기여와 실용적인 AI 서비스 구현 역량을 인정받아 최우수상(총장상) 수상</li>
-            </ul>
-            <p class="callout">💡 사회적 약자를 위한 기술 개발이라는 주제 의식과 완성도 있는 구현이 함께 인정받은 수상이었습니다.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2025.07 ~ 2025.09</p>
-            <h3 class="timeline-title">🥉 KSEB 팀 프로젝트 · 수담(手談)</h3>
-            <ul class="timeline-list">
-              <li>MediaPipe keypoint 추출 → 딥러닝 분류 → FastAPI 추론 서버로 이어지는 AI 파이프라인을 7인 팀 팀장으로서 설계, AI · FE · BE · Unity 파트 일정 조율</li>
-              <li>none 라벨 수집, confidence threshold, sliding window 적용으로 실시간 예측을 안정화해 <strong>우수상(3위)</strong> 수상</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2025.03 ~ 2025.06</p>
-            <h3 class="timeline-title">🥇 KSEB 미니프로젝트 · IssueOne</h3>
-            <ul class="timeline-list">
-              <li>RSS 수집 → 정제 → 요약 → 응답 파이프라인을 FastAPI+SQLite로 설계 · 구현</li>
-              <li>KoBART 로컬 추론을 HuggingFace/OpenAI API 연계로 전환해 메모리 제약 배포 환경 문제를 해결하고 <strong>대상(1위)</strong> 수상</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-content">
-            <p class="timeline-period">2025.01 ~ 2025.11</p>
-            <h3 class="timeline-title">KSEB 부트캠프 4기 수료</h3>
-            <ul class="timeline-list">
-              <li>1년간 백엔드 개발 역량을 집중적으로 학습, 미니프로젝트 대상 · 팀 프로젝트 우수상 수상</li>
-              <li>꾸준한 참여도를 인정받아 전체 수료생 중 8명 우수 교육생으로 선정</li>
-            </ul>
-            <p class="callout">💡 단일 프로젝트 성과가 아니라 1년간의 학습 태도와 프로젝트 결과 모두를 인정받은 수료였습니다. 꾸준히 완수하는 것이 결국 가장 강한 포트폴리오가 된다는 것을 확인한 경험이었습니다.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section id="contact" class="block contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">감사합니다. <br>더 궁금한 점이 있다면 <br>편하게 연락 주세요.</h2>
+    <p>인턴과 신입 백엔드 포지션을 찾고 있습니다.</p>
+    <dl class="contact-card">
+      <div><dt>이메일</dt><dd><a href="mailto:dissolve1882@naver.com">dissolve1882@naver.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/inhadissolve" target="_blank" rel="noopener noreferrer">@inhadissolve</a></dd></div>
+      <div><dt>블로그</dt><dd><a href="https://blog.naver.com/dissolve_chan" target="_blank" rel="noopener noreferrer">blog.naver.com/dissolve_chan</a></dd></div>
+      <div><dt>문서</dt><dd><a href="assets/resume.pdf?v=20261201b" download="김찬혁_이력서.pdf">이력서 PDF</a> · <a href="assets/portfolio.pdf?v=20261201c" download="김찬혁_포트폴리오.pdf">포트폴리오 PDF</a></dd></div>
+    </dl>
+    <p class="home-foot">내용 기준 2026년 12월</p>
   </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow reveal">ABOUT ME</p>
-      <h2 class="section-title reveal">개발자 김찬혁을 소개합니다</h2>
-
-      <div class="about-grid reveal">
-        <div class="about-avatar">
-          <div class="avatar-circle"><img src="assets/profile.jpg" alt="김찬혁"></div>
-          <p class="avatar-caption">인하대학교 전기전자공학부<br>Backend Developer</p>
-        </div>
-
-        <div class="about-content">
-          <blockquote class="about-quote">
-            기획부터 화면 · 서버 · 배포 · 운영까지, 실사용자가 매일 쓰는 서비스를 직접 만들어 본 개발자입니다. 그중 가장 자신 있는 영역은 백엔드입니다. 서버리스 환경에서 커넥션 풀과 폴링 부하를 직접 계산해 피크 트래픽을 대비했고, AWS에서는 헬스체크 기반 자동 복구 인프라를 구성하고 현장 운영의 접속 불가 경험을 기록했습니다. 최근에는 받아쓰기 · 영상 처리 · AI 비용 계측을 묶은 AI 편집 도구를 만들고 있습니다. 한 영역에 머물지 않고 서비스 전체를 이해하는 개발자로서, 성능 · 비용 · 안정성을 함께 고민하는 팀에 검증 가능한 근거로 기여하고 싶습니다.
-          </blockquote>
-
-          <ul class="info-list">
-            <li><span class="info-icon" aria-hidden="true">🏢</span>인하대학교 전기전자공학부 · 2027.02 졸업 예정</li>
-            <li><span class="info-icon" aria-hidden="true">🎖️</span>공군 병장 만기 전역 (2021.09 ~ 2023.06)</li>
-            <li><span class="info-icon" aria-hidden="true">📧</span><a href="mailto:dissolve1882@naver.com">dissolve1882@naver.com</a></li>
-            <li><span class="info-icon" aria-hidden="true">📞</span>010-3738-1882</li>
-            <li><span class="info-icon" aria-hidden="true">🐙</span><a href="https://github.com/inhadissolve" target="_blank" rel="noopener noreferrer">github.com/inhadissolve</a></li>
-            <li><span class="info-icon" aria-hidden="true">✍️</span><a href="https://blog.naver.com/dissolve_chan" target="_blank" rel="noopener noreferrer">blog.naver.com/dissolve_chan</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK STYLE -->
-  <section id="work-style" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">HOW I WORK</p>
-      <h2 class="section-title reveal">함께 일하는 방식</h2>
-
-      <div class="work-grid reveal">
-        <div class="work-card">
-          <span class="work-num">01</span>
-          <h3>맡은 바는 끝까지 책임지고 완수합니다</h3>
-          <p>수어 번역 서비스 팀장을 맡아 기획부터 시연까지 완주했고, 참여한 프로젝트마다 결과로 증명해왔습니다. 마감 기한과 팀과의 약속을 무엇보다 우선시합니다.</p>
-        </div>
-        <div class="work-card">
-          <span class="work-num">02</span>
-          <h3>문서로 말하는 개발을 합니다</h3>
-          <p>API 명세 · ERD · README · 트러블슈팅을 정리해 기획 · 디자인 · 프론트엔드 누구나 이해할 수 있는 개발 산출물을 만들고, 백엔드 pytest 1,259개 · 프론트 테스트 2,255개를 회귀 기준으로 유지합니다.</p>
-        </div>
-        <div class="work-card">
-          <span class="work-num">03</span>
-          <h3>빠른 소통과 활발한 토론으로 함께 성장합니다</h3>
-          <p>막히는 부분이나 결정이 필요한 상황은 혼자 끌고 가지 않고 먼저 공유합니다. 아이디어가 생기면 바로 실행에 옮기며, 토론을 통해 팀과 더 빠르게 완성해갑니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section contact-section">
-    <div class="container contact-inner reveal">
-      <p class="eyebrow">CONTACT</p>
-      <h2 class="section-title">함께 이야기 나눠요</h2>
-      <p class="contact-text">새로운 기회, 협업 제안 모두 환영합니다. 편하게 연락 주세요.</p>
-      <a href="mailto:dissolve1882@naver.com" class="btn btn-primary btn-lg">dissolve1882@naver.com</a>
-      <div class="contact-links">
-        <a href="https://github.com/inhadissolve" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://blog.naver.com/dissolve_chan" target="_blank" rel="noopener noreferrer">Blog</a>
-        <a href="assets/resume.pdf?v=20261201b" download="김찬혁_이력서.pdf">Resume</a>
-        <a href="assets/portfolio.pdf?v=20261201c" download="김찬혁_포트폴리오.pdf">Portfolio</a>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<dialog class="project-dialog" id="homefitDialog" aria-labelledby="homefitDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/homefit/brand/homefit-logo.png" alt="HomeFit 로고" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="homefitDialogTitle">HomeFit</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="HomeFit 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="homefitCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2026.06–2026.08</span>
-            <span>10인 팀 · Backend Team Lead</span>
-            <span>2026.08.22 운영 종료</span>
-          </div>
-          <p class="case-kicker">청년 주거 · 금융 의사결정 서비스</p>
-          <h3 id="homefitCaseHeadline">공고 탐색부터 입주 가능성 분석과 부족 자금 확인까지, 하나의 흐름으로 연결했습니다.</h3>
-          <p class="case-lead">백엔드 팀장으로 API 계약과 PR 우선순위를 조율하고, Notice · DB · Infra를 중심으로 Android 연동과 데모데이 운영까지 이끌었습니다.</p>
-        </div>
-        <img class="case-mascot" src="assets/homefit/brand/homefit-mascot.png" alt="말풍선으로 홈피라고 말하는 HomeFit 마스코트" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="HomeFit 주요 지표">
-        <div><strong>6개</strong><span>검증 단지</span></div>
-        <div><strong>7건</strong><span>연동 공고</span></div>
-        <div><strong>4개</strong><span>금융상품</span></div>
-        <div><strong>3개</strong><span>통합 테스트 계정</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="homefitScreensTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · PRODUCT</p>
-          <h3 id="homefitScreensTitle">서비스 화면</h3>
-          <p>로그인 후 주요 공고를 탐색하고, 사용자 조건을 바탕으로 입주 가능성과 금융상품을 확인하는 Android 서비스입니다.</p>
-        </div>
-        <div class="case-screen-grid">
-          <figure class="case-screen-card">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/screens/home.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit 홈 화면 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/screens/home.webp" alt="HomeFit 홈 화면의 주요 공고와 금융상품 요약" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>홈</strong><span>주요 공고와 맞춤 정보 진입점</span></figcaption>
-          </figure>
-          <figure class="case-screen-card">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/screens/notices.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit 공고 목록 화면 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/screens/notices.webp" alt="HomeFit 공고 목록의 상태와 조건별 필터" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>공고 탐색</strong><span>상태 · 면적 · 보증금 조건 필터</span></figcaption>
-          </figure>
-          <figure class="case-screen-card">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/screens/eligibility-result.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit 입주 분석 결과 화면 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/screens/eligibility-result.webp" alt="72점과 조건별 충족 여부를 보여주는 HomeFit 입주 분석 결과" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>입주 가능성</strong><span>조건별 판정과 예상 비용 확인</span></figcaption>
-          </figure>
-          <figure class="case-screen-card">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/screens/finance-recommendations.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit 금융상품 화면 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/screens/finance-recommendations.webp" alt="HomeFit 사용자 조건 기반 금융상품 목록" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>금융상품</strong><span>적격 여부와 부족 자금 보완 탐색</span></figcaption>
-          </figure>
-        </div>
-        <p class="case-media-hint">이미지를 선택하면 원본 크기로 볼 수 있습니다.</p>
-      </section>
-
-      <section class="case-section" aria-labelledby="homefitBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · IMPLEMENTATION</p>
-          <h3 id="homefitBuildTitle">맡은 역할과 핵심 구현</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>공고 데이터 정규화</h4>
-            <p>공식 출처에서 확인한 6개 단지와 7개 연동 공고를 Stable Hash와 Prisma Upsert로 멱등 Seed화하고, 주택형 · 자격조건 · 첨부파일을 트랜잭션으로 저장했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>API 계약 · 통합 테스트</h4>
-            <p>공통 응답과 오류 규칙을 동결하고, 적격 · 탈락 · 프로필 미입력 계정의 예상 결과를 도메인 담당자와 정리해 Android 최종 스모크 테스트를 주도했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>배포 · 데이터 이관</h4>
-            <p>Railway 1차 배포를 AWS Terraform 구조로 확장하고, GitHub Actions OIDC 배포와 PostgreSQL 18 전체 데이터 이관 · 건수 교차 검증을 완료했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="homefitArchitectureTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · DATA &amp; INFRA</p>
-          <h3 id="homefitArchitectureTitle">데이터 흐름과 운영 인프라</h3>
-          <p>반복 실행에도 중복되지 않는 공고 수집 구조와, 배포 · 모니터링 · 복구 가능성을 함께 고려한 AWS 구성을 설계했습니다.</p>
-        </div>
-        <div class="case-architecture-list">
-          <figure class="case-wide-media">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/architecture/notice-data-flow.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit 공고 데이터 흐름도 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/architecture/notice-data-flow.webp" alt="공식 출처 검증부터 Stable Hash, Prisma Upsert, 관계 데이터 트랜잭션 저장으로 이어지는 HomeFit 공고 데이터 흐름" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>공고 데이터 흐름</strong><span>공식 출처 검증 → 정규화 → 중복 방지 → 관계 데이터 일괄 저장</span></figcaption>
-          </figure>
-          <figure class="case-wide-media">
-            <a href="https://raw.githubusercontent.com/umc-homefit/.github/main/assets/architecture/homefit-aws-production.png" target="_blank" rel="noopener noreferrer" aria-label="HomeFit AWS 운영 아키텍처 원본 이미지 새 탭에서 보기">
-              <img src="assets/homefit/architecture/homefit-aws-production.webp" alt="ALB, EC2 Auto Scaling, RDS, ECR, S3, Secrets Manager, CloudWatch와 GitHub Actions OIDC로 구성한 HomeFit AWS 아키텍처" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>AWS 운영 아키텍처</strong><span>Terraform IaC · GitHub Actions OIDC · 관측성 · 비용 회수까지 포함</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="homefitIncidentTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">04 · INCIDENT</p>
-          <h3 id="homefitIncidentTitle">일시적인 접속 불가 경험과 헬스체크 기반 복구 설계</h3>
-          <p>데모데이 현장 운영 중 약 5분간 앱을 사용할 수 없었다가 별도 조치 없이 복구되었습니다. 관측한 현상과 코드로 확인되는 인프라 구성을 구분해 기록했습니다.</p>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>관측한 증상</h4>
-            <p>서로 다른 모바일 네트워크의 Android 기기에서 일시적인 접속 불가를 경험했고, 복구 이후에는 정상 동작했습니다. 정확한 원인은 당시 CloudWatch 지표와 ASG 활동 이력의 대조가 필요하므로 CPU 크레딧 소진으로 단정하지 않습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>헬스체크 기반 교체</h4>
-            <p>ALB의 30초 간격 · 연속 3회 실패 기준과 ASG의 ELB 헬스체크를 Terraform으로 정의했습니다. 최소 1대 · 최대 3대로 구성했으며, 신규 인스턴스 초기화를 위한 유예 시간은 300초입니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>경보와 변경 이력 관리</h4>
-            <p>ALB 비정상 대상 · 5XX와 RDS 메모리 · 커넥션 수 · CPUCreditBalance 경보를 코드로 관리했습니다. 여기서 CPUCreditBalance는 EC2가 아닌 RDS 인스턴스의 크레딧 지표입니다.</p>
-          </article>
-        </div>
-        <p class="case-media-hint">약 5분은 현장 관측 시간이며 복구 보장 시간이 아닙니다. 최소 1대 구성에서는 인스턴스 교체 중 서비스 공백이 생길 수 있습니다.</p>
-      </section>
-
-      <section class="case-section" aria-labelledby="homefitDemoTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">05 · DEMO DAY</p>
-          <h3 id="homefitDemoTitle">부산 BEXCO 현장 운영</h3>
-          <p>2026년 8월 22일 방문자가 로그인부터 공고 탐색, 입주 분석, 금융상품 확인까지 직접 체험하도록 현장에서 서비스를 운영했습니다.</p>
-        </div>
-        <div class="case-demo-grid">
-          <figure>
-            <img src="assets/homefit/demo/bexco-booth.webp" alt="부산 BEXCO HomeFit 부스에서 방문자들이 서비스를 체험하는 모습" loading="lazy" decoding="async">
-            <figcaption>방문자 대상 HomeFit 서비스 체험 운영</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/homefit/demo/homefit-team-bexco.webp" alt="부산 BEXCO HomeFit 부스 앞에서 촬영한 기획, 디자인, Android, Backend 팀 단체사진" loading="lazy" decoding="async">
-            <figcaption>기획 · 디자인 · Android · Backend가 함께한 HomeFit 팀</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="case-section case-award-section" aria-labelledby="homefitAwardTitle">
-        <div class="case-award-copy">
-          <p class="case-section-index">06 · RECOGNITION</p>
-          <h3 id="homefitAwardTitle">UMC 10th 베스트 챌린저 개인 선정</h3>
-          <p>HomeFit 백엔드 팀장으로 프로젝트를 끝까지 리딩하고, API 계약 · 인프라 · 연동 과정에서 팀 간 의사결정을 문서와 실행으로 연결한 성과를 인정받았습니다.</p>
-          <ul>
-            <li>Backend(Node.js) 파트 개인 수상</li>
-            <li>API 명세 · ERD · PR 리뷰 기준 정비</li>
-            <li>데모 종료 후 백업과 과금 리소스 회수까지 완료</li>
-          </ul>
-        </div>
-        <figure class="case-award-media">
-          <img src="assets/homefit/recognition/umc10-best-challenger.webp" alt="부산 BEXCO 무대에서 UMC 10th 베스트 챌린저로 선정되어 수상하는 김찬혁" loading="lazy" decoding="async">
-          <figcaption>UMC 10th Backend(Node.js) 파트 베스트 챌린저 수상</figcaption>
-        </figure>
-      </section>
-
-      <nav class="case-links" aria-label="HomeFit 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://github.com/inhadissolve/homefit-showcase" target="_blank" rel="noopener noreferrer">개인 프로젝트 기록</a>
-        <a class="case-link" href="https://github.com/umc-homefit" target="_blank" rel="noopener noreferrer">공식 GitHub</a>
-        <a class="case-link" href="https://github.com/umc-homefit/backend" target="_blank" rel="noopener noreferrer">Backend</a>
-        <a class="case-link" href="https://github.com/umc-homefit/frontend" target="_blank" rel="noopener noreferrer">Android</a>
-        <a class="case-link" href="https://app.notion.com/p/API-c79cbf85754c832daaea81620d16342b" target="_blank" rel="noopener noreferrer">API 명세</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="samuelDialog" aria-labelledby="samuelDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/icon-memo.png" alt="메모라이즈 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="samuelDialogTitle">메모라이즈</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="메모라이즈 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="samuelCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2025.11–현재</span>
-            <span>기획 · 개발 · 운영 1인 담당</span>
-            <span>v4.29</span>
-          </div>
-          <p class="case-kicker">실사용자 대상 암기 학습 웹서비스</p>
-          <h3 id="samuelCaseHeadline">학습 기능을 만드는 데서 끝내지 않고, 운영 지표와 AI 비용까지 직접 책임졌습니다.</h3>
-          <p class="case-lead">React · TypeScript 프론트엔드와 FastAPI · PostgreSQL 백엔드, OpenAI 기반 출제·채점을 한 저장소에서 설계하고 실제 학습 현장에 배포해 개선하고 있습니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/icon-memo.png" alt="메모라이즈 서비스 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="메모라이즈 주요 지표">
-        <div><strong>481명</strong><span>전체 회원</span></div>
-        <div><strong>16,496회</strong><span>14일 학습 완료</span></div>
-        <div><strong>36명</strong><span>최고 동시 접속</span></div>
-        <div><strong>3,514개</strong><span>자동화 테스트</span></div>
-      </div>
-      <p class="case-media-hint">회원 수: 2026.12.01 기준 · 운영 지표: 2026.08.10 ~ 08.23 · 테스트 수: 2026.11.19 기준(v4.29). 실측 최고 동시접속 36명과 설계 시나리오 100~300명을 구분합니다.</p>
-
-      <section class="case-section" aria-labelledby="memorizeArchitectureTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · TRAFFIC &amp; INFRASTRUCTURE</p>
-          <h3 id="memorizeArchitectureTitle">사용자 수에 체류 시간과 폴링 주기를 함께 대입했습니다.</h3>
-          <p>클라이언트에서 주기적으로 발생하는 요청을 계산하고, 함수 인스턴스별 커넥션 상한과 운영 DB의 컴퓨트 예산을 함께 관리했습니다.</p>
-        </div>
-        <div class="case-flow-list case-flow-list-four" aria-label="메모라이즈 배포 구조">
-          <article><span>01</span><strong>React · Vite</strong><p>Vercel 정적 웹 배포</p></article>
-          <article><span>02</span><strong>FastAPI</strong><p>서버리스 함수 · sin1</p></article>
-          <article><span>03</span><strong>PgBouncer</strong><p>Neon pooled 연결</p></article>
-          <article><span>04</span><strong>PostgreSQL</strong><p>운영 데이터 · 학습 기록</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="samuelScreensTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · PRODUCT</p>
-          <h3 id="samuelScreensTitle">학습과 복습이 이어지는 화면</h3>
-          <p>전체 문장 쓰기부터 빈칸·키워드·주제·암기 훈련까지 학습 난이도를 선택하고, 틀린 문장과 학습 기록으로 자연스럽게 복습하도록 구성했습니다.</p>
-        </div>
-        <div class="case-product-grid">
-          <figure class="case-product-card">
-            <a href="assets/projects/samuel/main.webp" target="_blank" rel="noopener noreferrer" aria-label="메모라이즈 학습 모드 화면 크게 보기">
-              <img src="assets/projects/samuel/main.webp" alt="메모라이즈 학습 모드와 과정 선택 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>학습 모드</strong><span>과정 · 범위 · 난이도별 훈련 선택</span></figcaption>
-          </figure>
-          <figure class="case-product-card">
-            <a href="assets/projects/samuel/quiz.webp" target="_blank" rel="noopener noreferrer" aria-label="메모라이즈 빈칸 퀴즈 화면 크게 보기">
-              <img src="assets/projects/samuel/quiz.webp" alt="메모라이즈 빈칸 맞추기 퀴즈 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>빈칸 퀴즈</strong><span>핵심 단어를 입력하며 반복 학습</span></figcaption>
-          </figure>
-          <figure class="case-product-card">
-            <a href="assets/projects/samuel/wrong-notes.webp" target="_blank" rel="noopener noreferrer" aria-label="메모라이즈 오답노트 화면 크게 보기">
-              <img src="assets/projects/samuel/wrong-notes.webp" alt="메모라이즈 오답노트 목록 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>오답노트</strong><span>틀린 문장을 시험과 암기 훈련으로 재학습</span></figcaption>
-          </figure>
-          <figure class="case-product-card">
-            <a href="assets/projects/samuel/mypage.webp" target="_blank" rel="noopener noreferrer" aria-label="메모라이즈 학습 기록 화면 크게 보기">
-              <img src="assets/projects/samuel/mypage.webp" alt="메모라이즈 최근 30일 학습 추이와 달력" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>나의 기록</strong><span>학습 시간과 점수 추이를 달력으로 확인</span></figcaption>
-          </figure>
-        </div>
-        <p class="case-media-hint">이미지를 선택하면 원본 크기로 볼 수 있습니다.</p>
-      </section>
-
-      <section class="case-section" aria-labelledby="samuelBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · IMPLEMENTATION</p>
-          <h3 id="samuelBuildTitle">운영에서 발견한 문제를 제품과 코드로 되돌렸습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>서버리스 커넥션 상한</h4>
-            <p>함수 인스턴스별로 생성되는 풀을 <code>pool_size 1 / max_overflow 2</code>로 제한하고 Neon pooled 연결을 사용했습니다. 로컬 개발과 운영 환경의 풀 설정을 분리해 연결 수 증가를 통제했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>폴링 기반 트래픽 산정</h4>
-            <p>배지 30초 · 알림 30초 · heartbeat 2분 주기를 기준으로, 해당 폴링이 모두 활성화된 탭의 요청을 1인당 시간당 약 270회로 산정했습니다. 100~300명은 설계 시나리오이며 부하 테스트 실측값은 아닙니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>컴퓨트 예산 운영 기준</h4>
-            <p>당시 100 CU-hour 예산에 대해 2 CU × 하루 8시간이면 하루 16 CU-hour, 6일이면 96 CU-hour임을 계산했습니다. 예산·저장 공간 70~80%를 점검 기준으로 두고 피크 기간의 플랜 전환을 계획했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">04</span>
-            <h4>API · DB 리전 정렬</h4>
-            <p>FastAPI 함수 배포 리전을 운영 DB와 동일한 <code>sin1</code>로 고정해 불필요한 지역 간 왕복을 피했습니다. 배포 설정과 저장소 운영 규칙에 기준을 남겼습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">05</span>
-            <h4>AI 품질 · 비용 가드레일</h4>
-            <p>출제·채점의 추론 강도를 분리하고 예산·주간 생성 한도를 적용했습니다. 관측 기간 14일간 시험지 170개, 추정 비용 약 $0.24를 기록하고 관리자 화면에서 실패와 누적 추정 비용을 확인했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">06</span>
-            <h4>조회 개선 · 회귀 검증</h4>
-            <p>시험 목록의 N+1 쿼리를 배치 조회로 바꾸고 페이지네이션을 적용했습니다. 백엔드 1,259개 · 프론트 2,255개 테스트에 실제 화면의 요청 파라미터 형식까지 포함해 재발을 점검했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="samuelQualityTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">04 · QUALITY &amp; OPERATIONS</p>
-          <h3 id="samuelQualityTitle">한 번 겪은 장애를 다시 겪지 않기 위한 테스트</h3>
-          <p>백엔드 pytest 1,259개와 프론트 Node 테스트 2,255개를 유지하며, 서버 요청 형식뿐 아니라 실제 화면이 보내는 파라미터 형태까지 회귀 테스트에 포함했습니다.</p>
-        </div>
-        <div class="case-result-callout">
-          <strong>실사용 운영</strong>
-          <p>프론트와 API를 분리 배포하고, 버전 변경 때마다 변경 내역 · README · 앱 메타데이터를 함께 갱신하는 릴리스 규칙으로 운영하고 있습니다.</p>
-        </div>
-      </section>
-
-      <nav class="case-links" aria-label="메모라이즈 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://samuel-school.vercel.app" target="_blank" rel="noopener noreferrer">서비스 열기</a>
-        <a class="case-link" href="https://samuel-school-api.vercel.app/docs" target="_blank" rel="noopener noreferrer">API 문서</a>
-        <a class="case-link" href="https://github.com/inhadissolve/samuel-school" target="_blank" rel="noopener noreferrer">GitHub (private)</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="carbon7Dialog" aria-labelledby="carbon7DialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/icon-carbon7.svg" alt="AI 학습 비서 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY · IN PROGRESS</p>
-          <h2 id="carbon7DialogTitle">iClass 연동 AI 학습 비서</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="AI 학습 비서 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="carbon7CaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2026.09 ~ 진행 중</span>
-            <span>탄소중립 Innovation Academy 7기 · 팀장</span>
-            <span>백엔드 · 배포 · 연동 담당</span>
-          </div>
-          <p class="case-kicker">LLM 위키 기반 강의 Q&amp;A</p>
-          <h3 id="carbon7CaseHeadline">강의 자료를 위키로 쌓고, 출처가 있는 답만 내놓는 학습 비서를 만들고 있습니다.</h3>
-          <p class="case-lead">iClass의 강의 자료 · 녹음 · 학사 정보를 마크다운 위키로 자산화하고, 질문이 오면 위키를 근거로 답하면서 출처를 함께 보여줍니다. 토큰 비용과 탄소 배출을 구조에서 줄이는 것이 설계의 축입니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/icon-carbon7.svg" alt="AI 학습 비서 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <section class="case-section" aria-labelledby="carbon7FlowTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · ARCHITECTURE</p>
-          <h3 id="carbon7FlowTitle">벡터 검색 대신 위키를 택했습니다</h3>
-          <p>근거를 사람이 읽고 고칠 수 있어야 하고, 매 질문마다 임베딩 비용을 내지 않아야 했습니다. 자료를 한 번 위키로 정리하면 이후 질문은 위키 조회만으로 답합니다.</p>
-        </div>
-        <div class="case-flow-list case-flow-list-four" aria-label="AI 학습 비서 처리 흐름">
-          <article><span>01</span><strong>자료 수집</strong><p>iClass 강의 자료 · 녹음 · 학사 정보</p></article>
-          <article><span>02</span><strong>전사 · 요약</strong><p>전사는 구독 CLI 로컬, 요약은 공용 크레딧</p></article>
-          <article><span>03</span><strong>마크다운 위키</strong><p>출처 링크와 함께 자산화</p></article>
-          <article><span>04</span><strong>Q&amp;A</strong><p>위키 근거 + 출처를 붙여 답변</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="carbon7CostTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · COST &amp; CARBON</p>
-          <h3 id="carbon7CostTitle">토큰 비용을 기능이 아니라 구조로 줄였습니다</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>전사 비용 분리</h4>
-            <p>가장 토큰을 많이 쓰는 전사는 사용자가 이미 구독한 CLI(Claude Code · Codex)를 로컬에서 연동해 처리하고, 요약 · 답변만 공용 크레딧으로 돌립니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>저탄소 시간대 배치</h4>
-            <p>즉시 응답이 필요 없는 요약 · 색인 작업은 저탄소 시간대에 예약 실행해 같은 결과를 더 적은 배출로 얻습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>모델 라우팅</h4>
-            <p>위키 조회로 바로 답할 수 있는 질문은 저가 모델로, 추론이 필요한 질문만 상위 모델로 보냅니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="carbon7TeamTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · TEAM &amp; STATUS</p>
-          <h3 id="carbon7TeamTitle">팀장으로 맡은 것</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>운영</h4>
-            <p>WBS로 일정을 관리하고, 코드트리 대표와의 주간 멘토링에서 받은 피드백을 다음 주 작업으로 바로 반영합니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>백엔드 · 데이터</h4>
-            <p>Spring 백엔드와 Python AI 서비스를 분리 구성하고, DB 스키마 표준화와 마이그레이션 계획을 주도했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>배포 · 연동</h4>
-            <p>AWS 배포와 iClass · CLI 연동을 일괄 담당합니다. 11월 배포 후 실제 화면과 운영 수치를 이 페이지에 갱신할 예정입니다.</p>
-          </article>
-        </div>
-        <p class="case-media-hint">진행 중인 프로젝트라 화면과 수치는 아직 없습니다. 위 내용은 2026.09 ~ 10 회의록 기준입니다.</p>
-      </section>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="cutmateDialog" aria-labelledby="cutmateDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/icon-cutmate.svg" alt="컷메이트 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="cutmateDialogTitle">컷메이트 (Cutmate)</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="컷메이트 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="cutmateCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2026.09–진행 중</span>
-            <span>1인 기획 · 개발</span>
-            <span>이지컷 벤치마킹 · Claude Code 활용</span>
-          </div>
-          <p class="case-kicker">AI 쇼츠 · 영상 편집 스튜디오</p>
-          <h3 id="cutmateCaseHeadline">긴 영상을 AI가 편집안으로 만들고, 사람이 확인한 결과만 내보냅니다.</h3>
-          <p class="case-lead">FastAPI · SQLite 서버와 React · TypeScript 화면이 내 PC에서 함께 동작하는 로컬 도구입니다. 받아쓰기와 분석 모델로 하이라이트 쇼츠, 가사 자막 영상, 내레이션 쇼츠, 긴 영상 편집본을 만들고, 작업 상태와 AI 비용을 기록해 관리합니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/icon-cutmate.svg" alt="가위 모양의 컷메이트 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="컷메이트 주요 지표">
-        <div><strong>66개</strong><span>자동화 테스트</span></div>
-        <div><strong>94→16분</strong><span>채널 자동 편집</span></div>
-        <div><strong>약 799원</strong><span>1회 AI 비용</span></div>
-        <div><strong>98%</strong><span>비용 중 받아쓰기</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="cutmateFlowTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · EDIT FLOW</p>
-          <h3 id="cutmateFlowTitle">긴 영상이 편집본이 되기까지</h3>
-          <p>새 영상 자동 편집을 켜면 채널을 1시간마다 확인해 한 번에 한 편씩 처리합니다. 결과는 확인 대기로 남기고, YouTube 업로드는 사람이 직접 누릅니다.</p>
-        </div>
-        <div class="case-flow-list" aria-label="컷메이트 편집 처리 순서">
-          <article><span>01</span><strong>가져오기</strong><p>YouTube · 파일 수집, 이미 가져온 영상은 제외</p></article>
-          <article><span>02</span><strong>받아쓰기</strong><p>whisper-1 · 10분 단위, 단어 시각을 원본 시간으로 복원</p></article>
-          <article><span>03</span><strong>편집안</strong><p>20~45초 문단마다 살림 · 자름과 이유, 장 구성</p></article>
-          <article><span>04</span><strong>침묵 정리</strong><p>받아쓰기와 음량이 모두 조용한 0.8초 이상만 절단</p></article>
-          <article><span>05</span><strong>렌더 · 확인</strong><p>프레임 단위로 잘라 MP4 한 편, 썸네일 추천</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="cutmateBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · IMPLEMENTATION</p>
-          <h3 id="cutmateBuildTitle">편집 품질, 비용, 긴 작업의 안정성을 함께 다뤘습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>침묵 컷 기준 재설계</h4>
-            <p>편집본을 보며 남긴 "말이 끊겨요" 메모에서, 받아쓰기가 단어 시작을 약 0.5초 늦게 적는 경우가 있어 앞머리가 잘린다는 원인을 확인했습니다. 원본 음량을 0.05초마다 재서(영상당 1회, 72분에 약 25초, API 비용 없음) 방 소음과 말소리 사이에 기준선을 두고, 둘 다 조용한 0.8초 이상 구간만 앞뒤 0.15초를 남기고 자릅니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>AI 비용 계측</h4>
-            <p>받아쓰기 · 분석 · 대본 · 편집안 등 모든 OpenAI 호출을 작업 · 사용자별로 <code>ai_usage</code>에 기록하고 화면에 비용을 표시했습니다. 94분 영상 자동 편집 1회 약 799원 중 98%가 받아쓰기임을 확인해, 로컬 전사 전환을 다음 과제로 검토하고 있습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>긴 작업 안정성 · 안전장치</h4>
-            <p>작업은 SQLite 대기열에서 한 건씩 처리하고, 앱을 다시 켜면 대기 작업을 이어갑니다. 재시도 때는 저장된 받아쓰기를 재사용해 같은 요청에 다시 비용이 들지 않게 했고, 편집 버전이 다르면 <code>409</code>로 거절합니다. 자동화로 만든 쇼츠는 사람이 승인한 것만 올라갑니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="cutmateQualityTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · QUALITY</p>
-          <h3 id="cutmateQualityTitle">검증한 것과 아직 남은 것을 나눠 기록했습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>자동화 테스트 66개</h4>
-            <p>입력 경계 · 손상 파일 · 취소와 재시도 · 별도 프로세스 재시작 복원 · 모의 OpenAI 응답과 오류 · 5가지 화면 비율 합성 · 한글 어절 줄바꿈 등을 pytest로 검증합니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>계정 분리 · 원격 접속</h4>
-            <p>본인 포함 2명이 각자 계정으로 사용하며, 다른 기기는 Tailscale 비공개 주소로 접속합니다. 사용자별로 프로젝트 · 설정이 분리되고, 관리자 전용 기능은 서버에서도 막힙니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>남은 검증</h4>
-            <p>장면 선택의 편집 품질, 어절 단위 음성 동기화의 정량 평가, 4시간 · 12GiB 한도의 부하 시험은 아직 별도 확인이 필요합니다.</p>
-          </article>
-        </div>
-      </section>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="sudamWebDialog" aria-labelledby="sudamWebDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/icon-sudam-web.svg" alt="수담 웹 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="sudamWebDialogTitle">수담 웹 (SuDam)</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="수담 웹 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="sudamWebCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2026.05–진행 중 · 출시 전</span>
-            <span>1인 개인 프로젝트</span>
-            <span>Codex 하네스 엔지니어링</span>
-          </div>
-          <p class="case-kicker">한국수어 초보 학습 웹 서비스</p>
-          <h3 id="sudamWebCaseHeadline">공공 수어 데이터를 초보자가 믿고 배울 수 있는 콘텐츠로 다듬고 있습니다.</h3>
-          <p class="case-lead">한국어 단어 · 표현을 검색하면 관련 한국수어 영상과 설명, 퀴즈, 복습으로 이어지는 모바일 우선 웹 서비스입니다. Next.js Route Handlers · Prisma · PostgreSQL로 만들고, 공공데이터 수집부터 품질 감사 · 정정까지 데이터가 화면에 닿는 경로를 안전하게 만드는 데 집중했습니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/icon-sudam-web.svg" alt="손 모양의 수담 웹 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="수담 웹 주요 지표">
-        <div><strong>11,157건</strong><span>수집 수어 데이터</span></div>
-        <div><strong>7,054건</strong><span>설명 오류 정정</span></div>
-        <div><strong>408개</strong><span>자동화 테스트</span></div>
-        <div><strong>19단계</strong><span>phase별 개발 기록</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="sudamWebFlowTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · LEARNING FLOW</p>
-          <h3 id="sudamWebFlowTitle">찾기에서 복습까지 한 흐름으로</h3>
-          <p>하단 내비게이션을 찾기 · 퀴즈 · 내 학습 3개로 줄였습니다. 360 · 768 · 1280px 화면을 실제 브라우저로 확인하고 키보드 · 초점 · 명도 대비(WCAG AA) 등 접근성을 점검했습니다.</p>
-        </div>
-        <div class="case-flow-list case-flow-list-four" aria-label="수담 웹 학습 흐름">
-          <article><span>01</span><strong>찾기</strong><p>정확 일치 · 별칭 · 기본형 · 예문 · trigram 유사도 · 추천어 순으로 매칭</p></article>
-          <article><span>02</span><strong>수어 상세</strong><p>영상을 먼저 보여 주고 수형 설명 · 출처 · 권리 정보 표시</p></article>
-          <article><span>03</span><strong>퀴즈</strong><p>난이도 · 범위를 골라 5문제, 서버 채점과 정답 피드백</p></article>
-          <article><span>04</span><strong>내 학습</strong><p>로그인 없이 복습 · 저장 · 최근 기록</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="sudamWebDataTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · DATA PIPELINE</p>
-          <h3 id="sudamWebDataTitle">데이터를 넣는 것만큼, 잘못 들어간 데이터를 안전하게 고치는 데 집중했습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>공공데이터 적재</h4>
-            <p>일상생활수어 · 전문용어수어 공공 API를 source별 키로 수집합니다. 기본 실행은 DB에 쓰지 않는 dry-run 보고서이고, 실제 쓰기는 페이지 단위 트랜잭션으로 나눠 실패하면 롤백합니다. 원본 JSON을 보존하고, source key 유니크 제약과 적재 후 검증(행 수 · 이상 텍스트 · trigram 인덱스)으로 중복과 누락을 확인했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>전수 감사로 원인까지</h4>
-            <p>읽기 전용 감사에서 설명란에 영상 URL이 들어간 7,054건(63.22%)을 찾았습니다. 원본 설명이 비어 있으면 영상 주소가 담긴 보조 필드로 채우던 수집 · 미리보기 코드의 fallback이 원인이었고, 설명 정제 함수를 하나로 합쳐 재발 경로를 막은 뒤 회귀 테스트 72개를 추가했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>백업 · 검증 후 정정</h4>
-            <p>대상 7,054행을 백업하고 행별 MD5 · 전체 SHA-256으로 확인했습니다. 실행 직전 대상 행과 연결된 DB를 다시 대조하고, 한 트랜잭션 안에서 정정 · 검증했습니다. 재실행하면 추가 변경은 0건이고, 되돌리기 가능 여부는 미리보기로 확인했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="sudamWebSafetyTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · SAFETY &amp; PROCESS</p>
-          <h3 id="sudamWebSafetyTitle">정답과 비공개 콘텐츠가 새지 않게 막고, 검증 기록을 남겼습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>서버 채점 · 공개 범위 가드</h4>
-            <p>퀴즈 정답 참조는 서버 비밀키로 AES-256-GCM 인증 암호화한 토큰으로만 전달하고, 채점은 서버에서 합니다. 공개 경로의 조회 조건을 한곳에 모아 비공개 콘텐츠 노출을 막고, 운영 환경에서 비밀키가 없거나 개발용 값 · 32자 미만이면 실패하게 했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>AI 에이전트 하네스</h4>
-            <p><code>AGENTS.md</code>와 PRD · 아키텍처 · API · DB 규칙 문서, phase별 목표 · 범위 · 완료 기준을 먼저 정하고 Codex가 그 기준 안에서 구현하게 했습니다. 각 phase는 typecheck · lint · 테스트 · 빌드 결과와 남은 확인 사항을 기록해야 끝납니다. 최근 기록은 43개 파일 · 408개 테스트 통과입니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>출시 전 남은 일</h4>
-            <p>수집한 콘텐츠는 아직 모두 비공개(draft)입니다. 초보자용 첫 30개 표현의 의미 검토, 실제 브라우저 영상 재생, 영상별 이용 조건 확인을 마친 뒤에만 공개로 전환합니다.</p>
-          </article>
-        </div>
-      </section>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="sudamDialog" aria-labelledby="sudamDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/icon-sudam.png" alt="수담 서비스 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="sudamDialogTitle">수담(手談)</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="수담 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="sudamCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2025.07–2025.09</span>
-            <span>팀장 · AI/FastAPI</span>
-            <span>7인 팀 · 파트 일정 조율</span>
-          </div>
-          <p class="case-kicker">실시간 양방향 수어 인식 · 번역 서비스</p>
-          <h3 id="sudamCaseHeadline">카메라 프레임에서 수어 특징을 추출해 안정적인 실시간 번역 결과까지 연결했습니다.</h3>
-          <p class="case-lead">MediaPipe 기반 특징 추출과 딥러닝 분류, FastAPI 추론 서버를 하나의 파이프라인으로 설계하고 팀장으로서 AI · Front · Back · Unity 등 파트 간 일정을 조율했습니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/icon-sudam.png" alt="두 손과 하트로 구성된 수담 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="수담 주요 지표">
-        <div><strong>194차원</strong><span>프레임 특징</span></div>
-        <div><strong>10프레임</strong><span>Sliding Window</span></div>
-        <div><strong>3회</strong><span>연속 예측 일치 기준</span></div>
-        <div><strong>2회</strong><span>프로젝트 수상</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="sudamFlowTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · INFERENCE FLOW</p>
-          <h3 id="sudamFlowTitle">수어 동작이 번역 결과가 되기까지</h3>
-          <p>JPEG 프레임에서 손 · 얼굴 · 자세의 특징을 추출하고 입력 길이를 맞춰 분류 모델에 전달합니다. 아래는 추론 API 흐름이며, 예측 안정화와 전처리 수정은 별도의 실시간 예측 스크립트에 적용했습니다.</p>
-        </div>
-        <div class="case-flow-list" aria-label="수담 추론 처리 순서">
-          <article><span>01</span><strong>카메라 입력</strong><p>JPEG 프레임 목록 수신</p></article>
-          <article><span>02</span><strong>MediaPipe</strong><p>194차원 keypoint 추출</p></article>
-          <article><span>03</span><strong>입력 길이 정렬</strong><p>최근 10장 · 부족분 0패딩</p></article>
-          <article><span>04</span><strong>딥러닝 분류</strong><p>모델 추론 · 상위 3개 후보</p></article>
-          <article><span>05</span><strong>API 응답</strong><p>라벨 · 신뢰도 · 후보 반환</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="sudamBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · IMPLEMENTATION</p>
-          <h3 id="sudamBuildTitle">실시간성과 운영 가능성을 함께 다뤘습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>AI 추론 API 구현</h4>
-            <p>FastAPI · Docker 환경에서 JPEG 프레임을 10프레임 × 194차원 텐서로 변환했습니다. <code>/api/predict-word-from-frames</code>는 라벨 · 신뢰도 · 상위 후보를, <code>/healthz</code>는 서버 상태를 반환합니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>전처리 불일치 수정</h4>
-            <p>학습에는 없던 샘플별 정규화가 실시간 예측 스크립트에 들어가 있음을 확인했습니다. 해당 정규화를 제거해 학습 · 추론 입력 스케일을 일치시켰으며, 수정 범위는 실시간 예측 스크립트입니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>오탐 · 중복 출력 제어</h4>
-            <p>타이핑 · 휴대전화 사용 등 비수어 동작을 <code>none</code>으로 묶는 학습 로직을 추가했습니다. 예측 스크립트에는 신뢰도 임계값 · 3회 연속 일치 · 중복 누적 방지를 적용했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section case-award-section" aria-labelledby="sudamAwardTitle">
-        <div class="case-award-copy">
-          <p class="case-section-index">03 · RECOGNITION</p>
-          <h3 id="sudamAwardTitle">기술 구현과 팀 운영을 함께 인정받았습니다.</h3>
-          <p>모델 정확도만이 아니라 서비스 형태의 데모, 파트 간 통합, 발표까지 완성해 두 번의 프로젝트 성과로 이어졌습니다.</p>
-          <ul>
-            <li>KSEB 팀 프로젝트 우수상</li>
-            <li>인하대학교 오픈소스 SW 페스티벌 최우수상(총장상)</li>
-            <li>AI 추론 서버 MIT 라이선스 공개</li>
-          </ul>
-        </div>
-        <div class="case-award-gallery" aria-label="수담 수상 증빙">
-          <figure class="case-award-media case-award-media-featured case-award-media-portrait">
-            <a href="assets/projects/sudam/award.webp" target="_blank" rel="noopener noreferrer" aria-label="수담 팀 프로젝트 우수상 사진 원본 보기">
-              <img src="assets/projects/sudam/award.webp" alt="K-SoftVation Showcase에서 우수상을 수상한 수담 팀 단체사진" loading="lazy" decoding="async">
-            </a>
-            <figcaption>KSEB 팀 프로젝트 우수상</figcaption>
-          </figure>
-          <figure class="case-award-media">
-            <a href="assets/projects/sudam/opensource-award.webp" target="_blank" rel="noopener noreferrer" aria-label="오픈소스 SW 페스티벌 최우수상 수상 사진 원본 보기">
-              <img src="assets/projects/sudam/opensource-award.webp" alt="인하대학교 오픈소스 SW 페스티벌 최우수상을 수상한 김찬혁" loading="lazy" decoding="async">
-            </a>
-            <figcaption>오픈소스 SW 페스티벌 최우수상 · 총장상</figcaption>
-          </figure>
-          <figure class="case-award-media case-award-media-document">
-            <a href="assets/projects/sudam/kseb-award-certificate.webp" target="_blank" rel="noopener noreferrer" aria-label="KSEB 팀 프로젝트 우수상 상장 원본 보기">
-              <img src="assets/projects/sudam/kseb-award-certificate.webp" alt="KSEB 팀 프로젝트 우수상 상장" loading="lazy" decoding="async">
-            </a>
-            <figcaption>KSEB 팀 프로젝트 우수상 상장</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <nav class="case-links" aria-label="수담 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://github.com/KSEB-MEGA-CREW" target="_blank" rel="noopener noreferrer">공식 GitHub</a>
-        <a class="case-link" href="https://github.com/KSEB-MEGA-CREW/AI" target="_blank" rel="noopener noreferrer">AI · 추론 서버</a>
-        <a class="case-link" href="https://github.com/KSEB-MEGA-CREW/Front" target="_blank" rel="noopener noreferrer">Frontend</a>
-        <a class="case-link" href="https://github.com/KSEB-MEGA-CREW/Back" target="_blank" rel="noopener noreferrer">Backend</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="greenbrainDialog" aria-labelledby="greenbrainDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <img class="project-dialog-logo" src="assets/projects/greenbrain/icon.webp" alt="GreenBrain 아이콘" loading="lazy" decoding="async">
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="greenbrainDialogTitle">GreenBrain</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="GreenBrain 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="greenbrainCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2026</span>
-            <span>Backend 담당</span>
-            <span>FastAPI · PostgreSQL</span>
-          </div>
-          <p class="case-kicker">AI 기반 탄소중립 실천 웹서비스</p>
-          <h3 id="greenbrainCaseHeadline">AI 사용으로 소모한 탄소 토큰을 일상 챌린지로 회복하는 보상 루프를 연결했습니다.</h3>
-          <p class="case-lead">챌린지 생성과 사진 인증, 파일 업로드를 맡아 사용자의 생활 습관에 맞는 실천 과제가 생성되고 인증 결과가 토큰 회복으로 이어지도록 백엔드를 구현했습니다.</p>
-        </div>
-        <img class="case-mascot case-project-icon" src="assets/projects/greenbrain/icon.webp" alt="새싹과 자연을 표현한 GreenBrain 아이콘" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="GreenBrain 주요 정책">
-        <div><strong>+20</strong><span>사진 인증 보상</span></div>
-        <div><strong>3개</strong><span>추가 보상 좋아요</span></div>
-        <div><strong>60</strong><span>일일 추가 보상 한도</span></div>
-        <div><strong>3단계</strong><span>담당 핵심 흐름</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="greenbrainScreensTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · PRODUCT</p>
-          <h3 id="greenbrainScreensTitle">탄소 토큰을 보여주는 AI 채팅 경험</h3>
-          <p>사용자는 AI 채팅에서 남은 탄소 토큰을 확인하고, 토큰이 부족하면 실천 챌린지와 커뮤니티 피드로 이동해 다시 회복합니다.</p>
-        </div>
-        <div class="case-product-grid">
-          <figure class="case-product-card">
-            <a href="assets/projects/greenbrain/login.webp" target="_blank" rel="noopener noreferrer" aria-label="GreenBrain 로그인 화면 크게 보기">
-              <img src="assets/projects/greenbrain/login.webp" alt="GreenBrain 로그인 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>로그인</strong><span>탄소 책임 서비스의 진입 화면</span></figcaption>
-          </figure>
-          <figure class="case-product-card">
-            <a href="assets/projects/greenbrain/chat.webp" target="_blank" rel="noopener noreferrer" aria-label="GreenBrain AI 채팅 화면 크게 보기">
-              <img src="assets/projects/greenbrain/chat.webp" alt="탄소 토큰 잔액과 챌린지 진입점을 보여주는 GreenBrain AI 채팅 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>AI 채팅</strong><span>토큰 잔액과 실천 챌린지 연결</span></figcaption>
-          </figure>
-        </div>
-        <p class="case-media-hint">공개 GitHub Pages 프로토타입을 실제 렌더링한 화면입니다.</p>
-      </section>
-
-      <section class="case-section" aria-labelledby="greenbrainFlowTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · RESPONSIBILITY LOOP</p>
-          <h3 id="greenbrainFlowTitle">사용량을 제한하는 대신 실천으로 회복하게 했습니다.</h3>
-          <p>AI 요청의 탄소량을 ecologits로 계산한 뒤 토큰을 차감하고, 소진 시 사용자의 생활 습관에 맞는 챌린지를 제시하는 구조입니다.</p>
-        </div>
-        <div class="case-flow-list case-flow-list-six" aria-label="GreenBrain 탄소 책임 보상 흐름">
-          <article><span>01</span><strong>AI 채팅</strong><p>사용자 질문 전송</p></article>
-          <article><span>02</span><strong>탄소 계산</strong><p>ecologits 사용량 환산</p></article>
-          <article><span>03</span><strong>토큰 차감</strong><p>잔액과 사용량 기록</p></article>
-          <article><span>04</span><strong>챌린지 생성</strong><p>생활 습관 기반 추천</p></article>
-          <article><span>05</span><strong>사진 인증</strong><p>수행 증빙 업로드</p></article>
-          <article><span>06</span><strong>토큰 회복</strong><p>즉시 +20, 참여 보상</p></article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="greenbrainBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · IMPLEMENTATION</p>
-          <h3 id="greenbrainBuildTitle">담당한 백엔드 구현</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>개인화 챌린지 생성</h4>
-            <p>온보딩에서 수집한 이동 · 식습관 · 주거 정보를 바탕으로 토큰 소진 시 수행 가능한 생활 습관 챌린지를 생성하는 서비스를 구현했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>인증 · 파일 업로드</h4>
-            <p>챌린지 수행 사진을 검증하고 저장 경로를 분리했습니다. MVP의 로컬 파일 시스템에서 프로덕션의 S3 호환 저장소로 확장 가능한 인터페이스를 유지했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>토큰 보상 연결</h4>
-            <p>사진 인증 시 +20, 커뮤니티 좋아요 3개마다 +20을 추가 지급하되 하루 최대 60으로 제한하는 회복 정책을 도메인 흐름에 연결했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <nav class="case-links" aria-label="GreenBrain 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://greenbrain-inha.github.io/DesignPrototype_GreenBrain/" target="_blank" rel="noopener noreferrer">프로토타입</a>
-        <a class="case-link" href="https://github.com/GreenBrain-Inha/BE_GreenBrain" target="_blank" rel="noopener noreferrer">Backend</a>
-        <a class="case-link" href="https://github.com/GreenBrain-Inha/FE_GreenBrain" target="_blank" rel="noopener noreferrer">Frontend</a>
-        <a class="case-link" href="https://github.com/GreenBrain-Inha" target="_blank" rel="noopener noreferrer">공식 GitHub</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="realgainDialog" aria-labelledby="realgainDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <span class="project-dialog-mark" aria-hidden="true">🏭</span>
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="realgainDialogTitle">RealGain</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="RealGain 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="realgainCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2025.09–2025.12</span>
-            <span>기업 연계 프로젝트</span>
-            <span>AI · 추론 모듈</span>
-          </div>
-          <p class="case-kicker">산업 설비 진동 데이터 기반 이상탐지</p>
-          <h3 id="realgainCaseHeadline">센서의 시계열 신호를 사람이 해석 가능한 Orbit 이미지와 이상 확률로 바꿨습니다.</h3>
-          <p class="case-lead">24채널 BIN 데이터를 RCP 채널쌍별 Orbit 이미지로 변환하고 ResNet18로 정상·비정상을 분류했습니다. Grad-CAM과 JSON 출력을 더해 판단 근거와 백엔드 연동까지 고려했습니다.</p>
-        </div>
-        <img class="case-hero-visual" src="assets/projects/realgain/orbit-1a.webp" alt="RealGain 진동 데이터에서 생성한 Orbit 1A 이미지" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="RealGain 주요 처리 기준">
-        <div><strong>24채널</strong><span>원본 BIN 입력</span></div>
-        <div><strong>10초</strong><span>분석 구간</span></div>
-        <div><strong>4쌍</strong><span>RCP Orbit</span></div>
-        <div><strong>1/4</strong><span>이상 시 최종 이상</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="realgainOrbitTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · DATA TRANSFORMATION</p>
-          <h3 id="realgainOrbitTitle">진동 신호를 네 개의 Orbit으로 변환</h3>
-          <p>마지막 10초 구간에서 네 RCP 채널쌍을 각각 256×256 이미지로 만들고, 채널별 정상·이상 확률을 산출했습니다.</p>
-        </div>
-        <div class="case-plot-grid">
-          <figure><img src="assets/projects/realgain/orbit-1a.webp" alt="RealGain RCP Orbit 1A" loading="lazy" decoding="async"><figcaption>RCP 1A</figcaption></figure>
-          <figure><img src="assets/projects/realgain/orbit-1b.webp" alt="RealGain RCP Orbit 1B" loading="lazy" decoding="async"><figcaption>RCP 1B</figcaption></figure>
-          <figure><img src="assets/projects/realgain/orbit-2a.webp" alt="RealGain RCP Orbit 2A" loading="lazy" decoding="async"><figcaption>RCP 2A</figcaption></figure>
-          <figure><img src="assets/projects/realgain/orbit-2b.webp" alt="RealGain RCP Orbit 2B" loading="lazy" decoding="async"><figcaption>RCP 2B</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="realgainBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · IMPLEMENTATION</p>
-          <h3 id="realgainBuildTitle">모델 실험을 서비스에서 쓸 수 있는 모듈로 만들었습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>BIN 전처리 파이프라인</h4>
-            <p>float32 little-endian 24채널 원본에서 마지막 10초를 추출하고, 고정 스케일의 네 Orbit 이미지를 일관된 입력으로 생성했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>분류 · 설명 가능성</h4>
-            <p>ResNet18 기반 정상·이상 분류와 Grad-CAM 시각화를 연결해 결과 확률뿐 아니라 모델이 주목한 영역도 함께 확인하도록 했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>백엔드 연동 인터페이스</h4>
-            <p><code>--json</code>과 <code>--show_cam</code> 옵션을 제공해 subprocess 또는 직접 import 방식으로 추론 결과를 소비할 수 있게 했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="realgainTrainingTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">03 · MODEL CHECK</p>
-          <h3 id="realgainTrainingTitle">학습 과정과 평가 결과를 함께 기록</h3>
-          <p>Accuracy · Loss 추이를 저장하고 Precision · Recall · F1을 함께 확인해 단일 정확도만으로 모델을 판단하지 않도록 평가 체계를 구성했습니다.</p>
-        </div>
-        <div class="case-training-grid">
-          <figure><img src="assets/projects/realgain/accuracy.webp" alt="RealGain Orbit CNN 학습 정확도 그래프" loading="lazy" decoding="async"><figcaption>Orbit CNN Accuracy</figcaption></figure>
-          <figure><img src="assets/projects/realgain/loss.webp" alt="RealGain Orbit CNN 학습 손실 그래프" loading="lazy" decoding="async"><figcaption>Orbit CNN Loss</figcaption></figure>
-        </div>
-        <p class="case-media-hint">그래프는 저장소에 보관된 실험 결과이며, 실제 운영 성능을 단독으로 의미하지 않습니다.</p>
-      </section>
-
-      <section class="case-section case-award-section" aria-labelledby="realgainResultTitle">
-        <div class="case-award-copy">
-          <p class="case-section-index">04 · RECOGNITION</p>
-          <h3 id="realgainResultTitle">탄소중립 Innovation Academy 5기 대상</h3>
-          <p>기업 연계 산업 데이터 문제를 전처리 · 모델 · 설명 가능성 · 연동 모듈까지 완성한 결과로 대상을 수상했습니다.</p>
-          <ul>
-            <li>기업 연계 프로젝트 전체 1위</li>
-            <li>산업 설비 이상 탐지 파이프라인 구현</li>
-            <li>Grad-CAM 기반 판단 근거 시각화</li>
-          </ul>
-        </div>
-        <figure class="case-award-media">
-          <a href="assets/projects/realgain/award.webp" target="_blank" rel="noopener noreferrer" aria-label="탄소중립 Innovation Academy 대상 수상 사진 원본 보기">
-            <img src="assets/projects/realgain/award.webp" alt="탄소중립 Innovation Academy 기업연계 프로젝트 대상을 수상한 RealGain 팀" loading="lazy" decoding="async">
-          </a>
-          <figcaption>탄소중립 Innovation Academy 5기 기업연계 프로젝트 대상</figcaption>
-        </figure>
-      </section>
-
-      <nav class="case-links" aria-label="RealGain 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://github.com/RealGain-5/ML" target="_blank" rel="noopener noreferrer">ML</a>
-        <a class="case-link" href="https://github.com/RealGain-5/BE" target="_blank" rel="noopener noreferrer">Backend</a>
-        <a class="case-link" href="https://github.com/RealGain-5/FE" target="_blank" rel="noopener noreferrer">Frontend</a>
-        <a class="case-link" href="https://github.com/RealGain-5" target="_blank" rel="noopener noreferrer">공식 GitHub</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="project-dialog" id="issueoneDialog" aria-labelledby="issueoneDialogTitle">
-  <div class="project-dialog-shell">
-    <header class="project-dialog-header">
-      <div class="project-dialog-heading">
-        <span class="project-dialog-mark" aria-hidden="true">📰</span>
-        <div>
-          <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
-          <h2 id="issueoneDialogTitle">IssueOne</h2>
-        </div>
-      </div>
-      <button class="project-dialog-close" type="button" data-dialog-close aria-label="IssueOne 상세 닫기">×</button>
-    </header>
-
-    <div class="project-dialog-body">
-      <section class="case-hero" aria-labelledby="issueoneCaseHeadline">
-        <div class="case-hero-copy">
-          <div class="case-meta-row">
-            <span>2025.03–2025.06</span>
-            <span>AI · Backend 담당</span>
-            <span>KSEB 미니프로젝트</span>
-          </div>
-          <p class="case-kicker">여러 언론사의 기사를 모아 비교하는 AI 뉴스 요약 서비스</p>
-          <h3 id="issueoneCaseHeadline">뉴스 수집부터 요약과 종합 결론까지, 메모리 제약 안에서 동작하는 파이프라인을 만들었습니다.</h3>
-          <p class="case-lead">RSS 기사 수집 · 정제 · 저장 · 요약 API를 FastAPI와 SQLite로 구현하고, 로컬 KoBART 추론이 배포 환경의 메모리를 초과하자 HuggingFace와 OpenAI API 방식으로 전환했습니다.</p>
-        </div>
-        <img class="case-hero-visual case-hero-visual-wide" src="assets/projects/issueone/open-graph.webp" alt="검은 배경의 ISSUE ONE 서비스 로고" loading="lazy" decoding="async">
-      </section>
-
-      <div class="case-metrics" aria-label="IssueOne 주요 지표">
-        <div><strong>1시간</strong><span>기사 수집 주기</span></div>
-        <div><strong>4개</strong><span>핵심 API</span></div>
-        <div><strong>2단계</strong><span>요약 · 결론 생성</span></div>
-        <div><strong>1위</strong><span>KSEB 미니프로젝트</span></div>
-      </div>
-
-      <section class="case-section" aria-labelledby="issueoneProductTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">01 · PRODUCT</p>
-          <h3 id="issueoneProductTitle">하나의 이슈를 여러 기사로 비교</h3>
-          <p>실시간 인기 키워드 또는 직접 검색한 이슈를 기준으로 여러 언론사의 기사를 모으고, 개별 요약과 종합 결론을 한 흐름에서 제공합니다.</p>
-        </div>
-        <div class="case-architecture-list">
-          <figure class="case-wide-media">
-            <a href="assets/projects/issueone/product.webp" target="_blank" rel="noopener noreferrer" aria-label="IssueOne 제품 소개 화면 크게 보기">
-              <img src="assets/projects/issueone/product.webp" alt="모바일과 데스크톱에서 동작하는 IssueOne 검색 화면" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>반응형 검색 경험</strong><span>키워드 탐색 · 언론사별 기사 비교 · AI 요약</span></figcaption>
-          </figure>
-          <figure class="case-wide-media">
-            <a href="assets/projects/issueone/flow.webp" target="_blank" rel="noopener noreferrer" aria-label="IssueOne 핵심 기능 소개 화면 크게 보기">
-              <img src="assets/projects/issueone/flow.webp" alt="기사 수집, 트렌딩 키워드, 이슈 검색, 종합 결론의 IssueOne 핵심 기능" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>핵심 기능</strong><span>수집 → 추천 키워드 → 검색 → 종합 결론</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="issueoneBuildTitle">
-        <div class="case-section-heading">
-          <p class="case-section-index">02 · IMPLEMENTATION</p>
-          <h3 id="issueoneBuildTitle">배포 제약을 확인하고 추론 방식을 바꿨습니다.</h3>
-        </div>
-        <div class="case-role-grid">
-          <article>
-            <span class="case-role-number">01</span>
-            <h4>수집 · 정제 · 저장</h4>
-            <p>RSS와 뉴스 페이지를 주기적으로 수집하고 HTML을 정제한 뒤 기사와 키워드를 SQLite에 저장해 검색과 요약이 같은 데이터 기준을 사용하도록 했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">02</span>
-            <h4>메모리 제약 대응</h4>
-            <p>KoBART 로컬 추론이 제한된 배포 환경의 메모리를 초과하자 모델 호출을 HuggingFace와 OpenAI API로 분리해 서비스 배포 가능성을 확보했습니다.</p>
-          </article>
-          <article>
-            <span class="case-role-number">03</span>
-            <h4>API · 클라우드 배포</h4>
-            <p><code>/run-news</code>, <code>/trending-keywords</code>, <code>/search-articles</code>, <code>/summarize-conclusion</code>을 구성하고 Render와 Vercel에 배포했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section case-award-section" aria-labelledby="issueoneAwardTitle">
-        <div class="case-award-copy">
-          <p class="case-section-index">03 · RECOGNITION</p>
-          <h3 id="issueoneAwardTitle">KSEB 미니프로젝트 대상</h3>
-          <p>짧은 프로젝트 기간에 수집 파이프라인과 AI 요약, 반응형 화면, 실제 배포까지 완성해 전체 1위를 수상했습니다.</p>
-          <ul>
-            <li>AI · Backend 파이프라인 구현</li>
-            <li>메모리 제약을 API 전환으로 해결</li>
-            <li>실제 서비스 URL까지 배포</li>
-          </ul>
-        </div>
-        <div class="case-award-gallery" aria-label="IssueOne 수상 증빙">
-          <figure class="case-award-media">
-            <a href="assets/projects/issueone/team-award.webp" target="_blank" rel="noopener noreferrer" aria-label="IssueOne 팀 대상 수상 사진 원본 보기">
-              <img src="assets/projects/issueone/team-award.webp" alt="KSEB I-MINI Project 대상을 수상한 IssueOne 팀" loading="lazy" decoding="async">
-            </a>
-            <figcaption>KSEB I-MINI Project 대상 수상 현장</figcaption>
-          </figure>
-          <figure class="case-award-media case-award-media-document">
-            <a href="assets/projects/issueone/award-certificate.webp" target="_blank" rel="noopener noreferrer" aria-label="IssueOne 대상 상장 원본 보기">
-              <img src="assets/projects/issueone/award-certificate.webp" alt="KSEB I-MINI Project 대상 상장" loading="lazy" decoding="async">
-            </a>
-            <figcaption>I-MINI Project 대상 상장</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <nav class="case-links" aria-label="IssueOne 프로젝트 관련 링크">
-        <a class="case-link case-link-primary" href="https://issue-one.vercel.app/" target="_blank" rel="noopener noreferrer">서비스 열기</a>
-        <a class="case-link" href="https://github.com/KSEB-4-E/AI" target="_blank" rel="noopener noreferrer">AI · Backend</a>
-        <a class="case-link" href="https://github.com/KSEB-4-E/FE" target="_blank" rel="noopener noreferrer">Frontend</a>
-        <a class="case-link" href="https://github.com/KSEB-4-E" target="_blank" rel="noopener noreferrer">공식 GitHub</a>
-      </nav>
-    </div>
-  </div>
-</dialog>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© <span id="year">2026</span> 김찬혁 (Chanhyeok Kim). All rights reserved.</span>
-    <button id="toTop" class="to-top" type="button" aria-label="맨 위로">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
-    </button>
-  </div>
-</footer>
-
-<script src="js/main.js?v=20260928-1"></script>
+<script src="js/main.js?v=20261205-1" defer></script>
 </body>
 </html>

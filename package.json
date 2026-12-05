@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "정적 사이트. CSS만 Tailwind로 빌드한다.",
+  "scripts": {
+    "build": "tailwindcss -i src/style.css -o css/style.css --minify",
+    "dev": "tailwindcss -i src/style.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
