@@ -205,8 +205,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 @media (hover: hover) and (pointer: fine) { .cards details:not([open]):hover { border-color: var(--accent); } }
 
 /* 수상: 사진을 살짝 기울여 늘어놓는다 */
-.award-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin-top: 48px; }
-.award-photos figure { padding: 10px 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(var(--tilt, 0deg)); transition: transform 200ms var(--ease); }
+/* 사진 수가 열 수로 나눠떨어지지 않아도 마지막 줄을 가운데에 둔다 */
+.award-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; margin-top: 48px; }
+.award-photos figure { width: calc((100% - 40px) / 3); padding: 10px 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(var(--tilt, 0deg)); transition: transform 200ms var(--ease); }
 .award-photos figure:nth-child(3n+1) { --tilt: -1.5deg; }
 .award-photos figure:nth-child(3n+2) { --tilt: 1deg; }
 .award-photos figure:nth-child(3n) { --tilt: -0.5deg; }
@@ -258,7 +259,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .card-body { min-height: 0; padding-top: 0; }
   .card-body h3 { order: -1; margin: 0 0 14px; padding-top: 0; font-size: 17px; }
   .card-body h3 i { display: none; }
-  .award-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .award-photos { gap: 20px 12px; }
+  .award-photos figure { width: calc((100% - 12px) / 2); }
   .contact-card { padding: 20px 22px; }
   .contact-card div { grid-template-columns: 64px minmax(0, 1fr); }
 }
