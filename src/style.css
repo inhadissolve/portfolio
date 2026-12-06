@@ -161,6 +161,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .lists-3 li + li { margin-top: 16px; }
 .lists-3 b { font-size: 16px; }
 .lists-3 li span { margin-top: 2px; font-size: 14px; }
+.more-shot { margin: 4px 0 10px; border-radius: var(--r); }
+.more-shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); }
 
 .story { margin-top: 80px; color: var(--muted); font-size: 16.5px; line-height: 1.9; text-align: center; }
 .story p + p { margin-top: 20px; }
@@ -186,6 +188,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .exp-stack div + div { margin-top: 14px; }
 .exp-stack dt { flex-basis: 100%; color: var(--muted); font-size: 12.5px; font-weight: 600; }
 .exp-stack dd { padding: 3px 9px; border-radius: 6px; background: var(--soft); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 경험 카드의 기술 분류 앞에 소개 목록 제목과 같은 모양의 색 아이콘을 둔다 */
+.exp-stack dt { display: flex; align-items: center; gap: 6px; --ic: var(--accent); }
+.exp-stack dt svg { box-sizing: border-box; flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 6px; background: color-mix(in srgb, var(--ic) 14%, transparent); color: var(--ic); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.exp-stack dt.k-front { --ic: var(--blue); }
+.exp-stack dt.k-ai { --ic: var(--bronze); }
+.exp-stack dt.k-infra, .exp-stack dt.k-test { --ic: var(--gold); }
+/* GitHub 링크는 화살표 대신 GitHub 표시 */
+.exp-more svg.gh { fill: currentColor; stroke: none; }
+.exp-more:hover svg.gh { transform: none; }
 .exp-points { margin-top: 20px; }
 .exp-points li { position: relative; padding-left: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
 .exp-points li + li { margin-top: 8px; }

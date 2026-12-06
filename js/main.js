@@ -76,7 +76,7 @@
 // 화면 캡처와 사진을 누르면 원본 크기로 연다
 (function () {
   "use strict";
-  var imgs = document.querySelectorAll("figure.shot img, .screens img, .award-photos img, .exp-shot img, .card-body img");
+  var imgs = document.querySelectorAll("figure.shot img, .screens img, .award-photos img, .exp-shot img, .card-body img, .more-shot img");
   if (!imgs.length || !window.HTMLDialogElement) return;
 
   var dialog = document.createElement("dialog");
