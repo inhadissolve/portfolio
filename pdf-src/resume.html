@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김찬혁 이력서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+<!-- 내용은 사이트(index.html)의 문장을 기준으로 한다. 사이트를 고치면 여기도 맞춘다. -->
+<section class="page">
+  <header class="r-head">
+    <div>
+      <h1>김찬혁<small>백엔드 개발자</small></h1>
+      <p class="r-lede">AI 기능을 실서비스에 붙이고 트래픽, 비용, 장애까지 운영해 봤습니다. 회원 481명이 쓰는 학습 서비스를 혼자 운영하고, 팀 프로젝트에서는 서버와 AI 추론을 맡아 왔습니다.</p>
+      <p class="r-edu">인하대학교 전기전자공학부 2027.02 졸업 예정, 공군 병장 만기 전역</p>
+    </div>
+    <img class="r-photo" src="../assets/profile.jpg" alt="">
+  </header>
+
+  <dl class="r-contact">
+    <div><dt>이메일</dt><dd><a href="mailto:dissolve1882@naver.com">dissolve1882@naver.com</a></dd></div>
+    <div><dt>포트폴리오</dt><dd><a href="https://inhadissolve.github.io/portfolio/">inhadissolve.github.io/portfolio</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/inhadissolve">github.com/inhadissolve</a></dd></div>
+    <div><dt>블로그</dt><dd><a href="https://blog.naver.com/dissolve_chan">blog.naver.com/dissolve_chan</a></dd></div>
+  </dl>
+
+  <ul class="stats">
+    <li><strong>481명</strong><span>메모라이즈 회원</span><small>2026.12.01 기준</small></li>
+    <li><strong>3,514개</strong><span>메모라이즈 자동화 테스트</span><small>pytest 1,259, 화면 2,255</small></li>
+    <li><strong>370개</strong><span>Astra 백엔드 테스트</span><small>2026.11.25 기준</small></li>
+  </ul>
+
+  <h2 class="sec">대표 프로젝트</h2>
+
+  <article class="r-proj">
+    <div class="r-meta"><time>2025.11 ~</time><span>운영 중<br>기획, 개발, 운영 1인</span></div>
+    <div>
+      <h3>메모라이즈<small>암기 학습 웹 서비스</small></h3>
+      <p class="r-stack">React 19.2, TypeScript 5.9, Vite 7.2, FastAPI 0.140, SQLAlchemy 2.0, PostgreSQL(Neon), OpenAI SDK 2.53, Vercel</p>
+      <ul>
+        <li>무료 DB 한도를 넘겨 서비스가 멈춘 뒤, 화면의 주기 요청을 전부 세어 한 사람이 한 시간에 <b>약 270회</b>를 보낸다는 기준값을 얻었습니다.</li>
+        <li>동시접속 100~300명이면 월 한도 100 CU-hour가 <b>6일</b> 만에 바닥난다는 계산으로, 사용량 70~80%에서 플랜을 바꾸는 기준을 세우고 서버리스 함수 하나의 DB 연결을 최대 3개로 묶었습니다.</li>
+        <li>AI 비용을 <b>$6 주의, $8 절약, $9 중지</b>로 나누고 사람마다 주간 생성 횟수를 정해, 14일 동안 시험지 170개를 약 $0.24로 만들었습니다.</li>
+        <li>시험 목록의 항목별 조회를 한 번에 묶고, 화면이 실제로 보내는 요청 모양까지 테스트에 넣어 코드를 올릴 때마다 다시 돌립니다.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="r-proj">
+    <div class="r-meta"><time>2026.09 ~ 12</time><span>3인 팀 팀장, 백엔드<br>탄소중립 Innovation Academy 7기</span></div>
+    <div>
+      <h3>Astra<small>근거를 붙여 답하는 학교 AI 챗봇</small></h3>
+      <p class="r-stack">Java 21, Spring Boot 4.1, JPA, Flyway, PostgreSQL 17, FastAPI 0.142, Testcontainers, Docker Compose, Caddy</p>
+      <ul>
+        <li>답에는 근거가 된 위키 문서를 출처로 붙이고, 근거를 찾지 못하면 지어내지 않고 <b>“근거 없음”</b>으로 답하는 응답 형식을 정하고 구현했습니다.</li>
+        <li>AI 서비스가 쓰는 DB 역할을 따로 만들어 <b>최소 권한</b>만 줬고, 자료를 올리면 위키 생성 작업으로 이어지게 연결했습니다.</li>
+        <li>녹음, 요약, 알림까지 넣으려던 기획을 회의 녹취로 매주 정리해, 2~3주 만에 자료 가져오기, 위키, 챗봇으로 범위를 좁혔습니다.</li>
+        <li>백엔드 저장소 커밋 158개의 대부분을 작성했습니다. 12월 최종 발표를 앞두고 있습니다.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="r-proj">
+    <div class="r-meta"><time>2026.06 ~ 08</time><span>10인 팀 백엔드 팀장<br>UMC 10th</span></div>
+    <div>
+      <h3>HomeFit<small>청년 주거·금융 Android 서비스</small></h3>
+      <p class="r-stack">NestJS 11, Node.js 22, TypeScript 5.8, Prisma 6, PostgreSQL 18, Jest 29, Testcontainers 12, AWS, Terraform 1.8</p>
+      <ul>
+        <li>데모데이 9일 전, 로드밸런서가 30초마다 상태를 확인해 3번 연속 실패하면 서버를 교체하는 기준과 오류·DB 연결 경보를 <b>Terraform 코드</b>로 넣었습니다.</li>
+        <li>부산 BEXCO 현장에서 약 5분 동안 접속이 끊겼다가 손대지 않고 돌아왔을 때, 본 것과 추측을 나눠 적고 다음에 대조할 지표를 정리했습니다.</li>
+        <li>공고마다 바뀌지 않는 식별값을 만들어 몇 번을 다시 넣어도 <b>중복 0건</b>이 되게 하고, Testcontainers로 실제 PostgreSQL을 띄워 테스트했습니다.</li>
+        <li>공통 응답과 오류 규칙을 문서로 고정하고, 결과가 다른 테스트 계정 3개로 Android 앱과의 통합 테스트를 이끌었습니다.</li>
+      </ul>
+      <p class="r-note">UMC 10th Backend 파트 베스트 챌린저 · 백엔드 커밋 52개 중 30개</p>
+    </div>
+  </article>
+
+  <p class="foot"><span>김찬혁 이력서</span><span>1 / 2</span></p>
+</section>
+
+<section class="page">
+  <article class="r-proj" style="padding-top:0">
+    <div class="r-meta"><time>2025.07 ~ 08</time><span>7인 팀 팀장, AI<br>KSEB 4기, 신세계 I&amp;C 산학협력</span></div>
+    <div>
+      <h3>수담<small>실시간 수어 인식과 번역</small></h3>
+      <p class="r-stack">FastAPI 0.110, Python 3.10, TensorFlow 2.13, MediaPipe 0.10, Docker</p>
+      <ul>
+        <li>주제를 설명하며 부트캠프 수강생을 한 명씩 모아 <b>7인 팀</b>을 꾸리고, 화면, 서버, AI로 일을 나눠 Notion 칸반과 WBS로 일정을 맞췄습니다.</li>
+        <li>MediaPipe로 손과 상체 좌표 <b>194개</b>를 뽑는 전처리와, 세션마다 10프레임을 모아 예측하는 FastAPI 추론 서버를 만들었습니다.</li>
+      </ul>
+      <p class="r-note">K-Softvation Showcase 우수상, 오픈소스SW 페스티벌 최우수상 · AI 저장소 커밋 193개 중 111개</p>
+    </div>
+  </article>
+
+  <h2 class="sec">그 밖의 프로젝트</h2>
+  <ul class="r-other">
+    <li><div><b>GreenBrain</b><em>2026.03 ~ 06, 백엔드</em></div><p>탄소중립 IA 6기. AI 챗봇 사용량을 탄소 토큰으로 바꾸는 서비스로, 4인 팀이 PRD, 시스템 구조, API 명세를 먼저 정하고, Claude Code와 Codex가 그 문서를 따라 작업하도록 하네스를 세워 진행했습니다. 백엔드에서 챌린지 생성, 인증, 파일 업로드를 맡았고 서버는 Railway, 화면은 Vercel에 배포했습니다.</p></li>
+    <li><div><b>RealGain</b><em>2025.11 ~ 12, 데이터 분석</em></div><p>탄소중립 IA 5기 기업 연계. 원자로 냉각재 펌프 진동 24채널에서 궤적 이미지를 만들어 ResNet18로 정상과 이상을 가르고, Grad-CAM 근거 히트맵과 JSON 추론 모듈로 정리했습니다. 대상 수상.</p></li>
+    <li><div><b>IssueOne</b><em>2025.03 ~ 06, 백엔드, AI</em></div><p>KSEB 미니 프로젝트. AI 뉴스 요약 서비스에서 수집부터 요약까지의 처리 흐름을 만들었습니다. i-MiniProject 대상.</p></li>
+    <li><div><b>컷메이트</b><em>개인 프로젝트</em></div><p>AI 쇼츠·영상 편집 도구. 유료 기능을 누르기 전에 예상 금액을 원화로 보여 줍니다. 94분 영상 한 번에 약 799원이 들고 그중 98%가 받아쓰기라는 것을 재서 확인했습니다.</p></li>
+    <li><div><b>봉사 공동체 운영 앱</b><em>개인, 운영 중</em></div><p>청각장애인 봉사 공동체의 운영 구성원 105명이 쓰는 출석·좌석 앱. 보안 규칙을 테스트하고 매일 자동으로 백업합니다.</p></li>
+  </ul>
+
+  <h2 class="sec">일하는 방식</h2>
+  <div class="r-ways">
+    <div><h3>사용량을 세어 한도를 숫자로 정합니다</h3><p>그 선에 닿으면 무엇을 할지까지 미리 정해 둡니다.</p></div>
+    <div><h3>권한과 응답 형식을 먼저 정합니다</h3><p>경계를 먼저 정하면 나중에 고칠 곳이 줄어듭니다.</p></div>
+    <div><h3>장애에 대비한 기준을 코드로 남깁니다</h3><p>멈췄을 때의 동작은 기억이 아니라 코드에 둡니다.</p></div>
+    <div><h3>팀이 같은 약속을 보고 일하도록 맞춥니다</h3><p>말로 맞춘 것을 문서와 테스트 계정으로 남깁니다.</p></div>
+  </div>
+
+  <h2 class="sec">기술</h2>
+  <dl class="r-skills">
+    <dt>Backend</dt><dd>Spring Boot 4.1, JPA, FastAPI, NestJS 11, Prisma 6, SQLAlchemy 2.0</dd>
+    <dt>Database</dt><dd>PostgreSQL 17, 18, Flyway, Alembic</dd>
+    <dt>Infra</dt><dd>AWS, Terraform 1.8, Docker, GitHub Actions, Vercel</dd>
+    <dt>Test</dt><dd>pytest 8.3, Jest 29, Testcontainers</dd>
+    <dt>AI</dt><dd>OpenAI SDK, TensorFlow, MediaPipe, Claude Code, Codex</dd>
+  </dl>
+
+  <div class="r-two">
+    <div>
+      <h2 class="sec">수상과 장학금</h2>
+      <ul class="rows r-small">
+        <li><time>2026</time><div><b>UMC 10th 베스트 챌린저</b><span>Backend 파트, HomeFit</span></div></li>
+        <li><time>2026</time><div><b>SW CEN INHA 장학금</b><span>2026학년도</span></div></li>
+        <li><time>2025</time><div><b>K-Softvation Showcase 우수상</b><span>수담</span></div></li>
+        <li><time>2025</time><div><b>오픈소스SW 페스티벌 최우수상</b><span>총장상, 수담</span></div></li>
+        <li><time>2025</time><div><b>탄소중립 IA 팀프로젝트 대상</b><span>총장상, RealGain</span></div></li>
+        <li><time>2025</time><div><b>i-MiniProject 대상</b><span>SW중심사업단장상, IssueOne</span></div></li>
+        <li><time>2025</time><div><b>KSEB 부트캠프 4기 개인우수상</b><span>협회장상</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec">교육과 대외활동</h2>
+      <ul class="rows r-small">
+        <li><time class="num">2026</time><div><b>UMC 10th Backend 파트</b><span>HomeFit 백엔드 팀장</span></div></li>
+        <li><time>2025 ~ 26</time><div><b>탄소중립 IA 5, 6, 7기</b><span>RealGain, GreenBrain, Astra</span></div></li>
+        <li><time>2025</time><div><b>SW·AI 장애청소년 멘토링</b><span>중학교 AI 블록코딩 지도</span></div></li>
+        <li><time>2025</time><div><b>KSEB 부트캠프 4기</b><span>알고리즘, AI, React 교육</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot"><span>김찬혁 이력서</span><span>2 / 2</span></p>
+</section>
+</body>
+</html>
