@@ -106,4 +106,18 @@
       dialog.showModal();
     });
   });
+
+  // 소개 목록에서 사진으로 이어지는 줄도 같은 창으로 연다
+  document.querySelectorAll("a[data-photo]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      big.src = a.href;
+      big.alt = a.getAttribute("data-photo");
+      big.removeAttribute("width"); // 크기는 사진이 뜬 뒤에 정해진다
+      big.removeAttribute("height");
+      dialog.appendChild(big);
+      dialog.showModal();
+    });
+  });
 })();
