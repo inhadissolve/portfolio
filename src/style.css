@@ -196,6 +196,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .exp-stack dt.k-infra, .exp-stack dt.k-test { --ic: var(--gold); }
 /* GitHub 링크는 화살표 대신 GitHub 표시 */
 .exp-more svg.gh { fill: currentColor; stroke: none; }
+/* 기술 칩 앞의 로고는 글자색 한 가지로 (브랜드 색을 섞지 않음) */
+.exp-stack dd:has(.logo) { display: inline-flex; align-items: center; gap: 5px; }
+.exp-stack .logo { flex: none; width: 13px; height: 13px; fill: currentColor; }
 .exp-more:hover svg.gh { transform: none; }
 .exp-points { margin-top: 20px; }
 .exp-points li { position: relative; padding-left: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
