@@ -25,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="css/style.css?v=20261206-2">
+<link rel="stylesheet" href="css/style.css?v=20261206-3">
 
 <script type="application/ld+json">
 {
@@ -75,11 +75,11 @@
 
   <section class="block" aria-labelledby="numbers-title">
     <p class="kicker">한눈에 보기</p>
-    <h2 id="numbers-title" class="block-title">사용자, 테스트, 현장 운영을 <br>숫자로 먼저 보여 드립니다.</h2>
+    <h2 id="numbers-title" class="block-title">사용자, 사용량, 수상을 <br>숫자로 먼저 보여 드립니다.</h2>
     <ul class="stats">
       <li><a href="#memorize"><strong>481명</strong><span>메모라이즈 회원</span><small>2026.12.01 기준</small></a></li>
-      <li><a href="#astra"><strong>370개</strong><span>Astra 백엔드 테스트</span><small>2026.11.25 기준</small></a></li>
-      <li><a href="#homefit"><strong>5분</strong><span>HomeFit 데모데이</span><small>접속 불가, 손대지 않고 복구</small></a></li>
+      <li><a href="#memorize"><strong>16,496회</strong><span>14일간 학습 완료</span><small>메모라이즈</small></a></li>
+      <li><a href="#awards"><strong>6회</strong><span>수상</span><small>팀 4회, 개인 2회</small></a></li>
     </ul>
 
     <div class="lists">
@@ -129,6 +129,7 @@
       <p>전기전자공학부에서 C언어를 배우며, 내가 쓴 코드가 실행되어 <b>결과로 나오는 과정</b>에 재미를 느꼈습니다. <br>제대로 배워 보고 싶어 2025년 1월 부트캠프에서 개발을 시작했고, <br>첫 두 달은 주 5일 하루 10시간씩 기초를 다졌습니다.</p>
       <p>첫 프로젝트에서 팀장을 보며 나도 팀을 이끌어 보고 싶다고 생각했습니다. <br>다음 프로젝트에서는 <b>직접 팀을 꾸려 팀장</b>을 맡았고, <br>예선 21개 팀 중 8개 팀이 오르는 본선에 들어 우수상을 받았습니다.</p>
       <p>그 뒤로 팀 프로젝트에서는 서버를 맡고, 혼자서는 메모라이즈를 만들어 지금도 운영하고 있습니다. <br>회원이 늘면서 기능을 만드는 일만큼, <b>요청 수와 비용을 세어</b> <br>서비스가 멈추지 않게 하는 일을 맡게 됐습니다.</p>
+      <p>개발에는 Claude Code와 Codex 같은 <b>AI 코딩 도구</b>를 함께 씁니다. <br>맡길 범위와 확인할 방법을 먼저 정하고, 병합과 배포는 직접 합니다.</p>
       <p class="story-end">도전하는 과정이 없으면 얻는 결과도 없다고 생각합니다.</p>
     </div>
   </section>
@@ -156,7 +157,7 @@
           <li>무료 DB 한도를 넘겨 서비스가 멈춘 뒤, 화면이 보내는 요청을 전부 세어 한 사람이 한 시간에 <b>약 270회</b>를 보낸다는 것을 찾았습니다.</li>
           <li>동시접속 100~300명이면 월 예산이 <b>6일</b> 만에 바닥난다는 계산으로, 사용량 <b>70~80%</b>에서 플랜을 바꾸는 기준을 세우고 서버 인스턴스마다 DB 연결을 최대 3개로 묶었습니다.</li>
           <li>AI 비용은 <b>$6 주의, $8 절약, $9 중지</b>로 단계를 나누고, 한 사람이 일주일에 만들 수 있는 횟수도 정했습니다.</li>
-          <li>자동화 테스트 <b>3,514개</b> (pytest 1,259 + 프론트 2,255, 2026.11)</li>
+          <li><b>Claude Code와 Codex</b>에 구현을 맡기고, 결과는 코드를 올릴 때마다 도는 자동화 테스트 <b>3,514개</b>로 확인합니다. 병합과 배포, 운영 DB 변경은 직접 합니다.</li>
         </ul>
         <details class="exp-detail">
           <summary class="exp-more"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span class="when-closed">자세히 보기</span><span class="when-open">접기</span></summary>
@@ -292,7 +293,7 @@
           <li>답에는 근거가 된 위키 문서를 출처로 붙이고, 근거를 찾지 못하면 지어내지 않고 <b>“근거 없음”</b>으로 답하도록 응답 형식을 직접 정하고 구현했습니다.</li>
           <li>AI 서비스가 쓰는 DB 역할을 따로 만들어 <b>최소 권한</b>만 줬습니다.</li>
           <li>자료를 올리면 위키를 만드는 작업으로 이어지게 연결했고, 대화에는 최근 대화와 개인 일정을 함께 넘깁니다.</li>
-          <li>백엔드 테스트 <b>370개</b>, 백엔드 커밋 158개의 대부분 (2026.11.25 기준)</li>
+          <li>팀장으로 녹음, 요약, 알림까지 넣으려던 기획을 회의 녹취로 매주 정리해 <b>자료 가져오기, 위키, 챗봇</b>으로 범위를 좁혔습니다.</li>
         </ul>
         <p class="exp-status">2026년 12월 최종 발표를 앞두고 있습니다. 결과는 아직 없습니다.</p>
         <details class="exp-detail">
@@ -334,7 +335,7 @@
           <li><b>대화 정리</b> 대화를 보관하고, 옮기고, 지우는 기능을 만들었습니다.</li>
           <li><b>로그인과 가입 절차</b> 구글 로그인, 초대코드, 동의 기록을 API 서버가 관리합니다.</li>
         </ul>
-        <p class="note-line">백엔드 테스트는 370개입니다(2026년 11월 25일 기준). 백엔드 저장소 커밋 158개의 대부분을 작성했습니다.</p>
+        <p class="note-line">백엔드 구현의 대부분을 맡았고, 테스트 370개를 함께 유지합니다(2026년 11월 25일 기준).</p>
       </section>
       <section class="doc-sec">
         <h4>답변의 약속</h4>
@@ -378,7 +379,7 @@
       <div class="exp-body">
         <h3 id="homefit-title">HomeFit</h3>
         <p class="exp-line">응답 없는 서버가 자동으로 교체되도록 미리 코드로 구성해 두었습니다.</p>
-        <p class="exp-role">10인 팀 백엔드 팀장, 공고 영역 · UMC 10th · 백엔드 커밋 52개 중 30개</p>
+        <p class="exp-role">10인 팀 백엔드 팀장, 공고 영역 · UMC 10th</p>
         <div class="exp-card">
           <figure class="exp-shot"><img src="assets/homefit/demo/bexco-booth.webp" width="1400" height="978" alt="부산 BEXCO HomeFit 부스에서 방문자들이 서비스를 써 보는 모습" loading="lazy" decoding="async"></figure>
           <dl class="exp-stack">
@@ -504,7 +505,7 @@
       <div class="exp-body">
         <h3 id="sudam-title">수담</h3>
         <p class="exp-line">직접 팀을 꾸려 이끌면서, 수어 인식 모델과 추론 서버를 맡았습니다.</p>
-        <p class="exp-role">7인 팀 팀장, AI 파트 · KSEB 부트캠프 4기, 신세계 I&amp;C 산학협력 · AI 저장소 커밋 193개 중 111개</p>
+        <p class="exp-role">7인 팀 팀장, AI 파트 · KSEB 부트캠프 4기, 신세계 I&amp;C 산학협력</p>
         <div class="exp-card">
           <figure class="exp-shot"><img src="assets/projects/sudam/award.webp" width="1447" height="1500" style="object-position: 50% 62%" alt="K-Softvation Showcase 무대에서 수담 팀 7명이 우수상 팻말을 들고 있는 사진" loading="lazy" decoding="async"></figure>
           <dl class="exp-stack">
@@ -546,7 +547,7 @@
         <h3>그 밖의 팀 프로젝트</h3>
         <ol>
           <li><b>GreenBrain</b><span>AI 챗봇 사용량을 탄소 토큰으로 바꾸고, 토큰을 다 쓰면 실생활 챌린지로 되찾는 서비스. 프론트 2명, 백엔드 2명으로 나눠 PRD, 시스템 구조, API 명세를 먼저 정하고, Claude Code와 Codex가 그 문서와 규칙을 따라 작업하도록 하네스를 세워 진행했습니다. 백엔드에서 챌린지 생성, 인증, 파일 업로드를 맡았고 서버는 Railway, 화면은 Vercel에 배포했습니다. 탄소중립 Innovation Academy 6기.</span></li>
-          <li><b>RealGain</b><span>6인 팀 N.C.N.G에서 데이터 분석을 맡아, 기업 리얼게인(RealGain)이 제공한 실제 원자로 냉각재 펌프 진동 데이터로 이상을 찾는 AI를 만들었습니다. 24채널 원본에서 펌프 채널쌍 4개의 궤적(오빗) 이미지를 만들어 ResNet18로 정상과 이상을 가르고, 하나라도 이상이면 전체를 이상으로 보도록 했습니다. 판단 근거를 보여 주는 Grad-CAM 히트맵을 만들었고, 팀의 분석 대시보드에도 붙었습니다. 백엔드가 바로 붙일 수 있게 결과를 JSON으로 내는 추론 모듈로 정리했습니다. AI 저장소 커밋 30개 중 28개, 탄소중립 Innovation Academy 대상.</span></li>
+          <li><b>RealGain</b><span>6인 팀 N.C.N.G에서 데이터 분석을 맡아, 기업 리얼게인(RealGain)이 제공한 실제 원자로 냉각재 펌프 진동 데이터로 이상을 찾는 AI를 만들었습니다. 24채널 원본에서 펌프 채널쌍 4개의 궤적(오빗) 이미지를 만들어 ResNet18로 정상과 이상을 가르고, 하나라도 이상이면 전체를 이상으로 보도록 했습니다. 판단 근거를 보여 주는 Grad-CAM 히트맵을 만들었고, 팀의 분석 대시보드에도 붙었습니다. 백엔드가 바로 붙일 수 있게 결과를 JSON으로 내는 추론 모듈로 정리했습니다. 탄소중립 Innovation Academy 대상.</span></li>
           <li><b>IssueOne</b><span>AI 뉴스 요약 서비스. 2025년 3~6월 KSEB 미니 프로젝트에서 백엔드와 AI를 맡아, 수집부터 요약까지의 처리 흐름을 만들었습니다. i-MiniProject 대상.</span></li>
         </ol>
       </div>
@@ -573,7 +574,7 @@
           <img src="assets/projects/astra/answer.webp" width="1366" height="664" alt="Astra 대화 화면. 답변 문장마다 근거 번호가 붙어 있다" loading="lazy" decoding="async">
           <p>Astra에서 AI 서비스가 쓰는 DB 역할을 따로 만들어 <b>필요한 권한만</b> 줬습니다. AI 쪽 코드가 잘못 움직여도 건드릴 수 있는 범위가 좁습니다.</p>
           <p>답변 문장마다 근거 번호를 붙이고, 근거를 찾지 못하면 지어내지 않고 “근거 없음”으로 답하는 <b>응답 형식</b>을 직접 정하고 구현했습니다. 화면과 API 서버는 이 형식에 맞춰 움직입니다.</p>
-          <p>여러 사람이 같은 데이터와 응답을 다루는 서비스에서는, 기능을 더하기 전에 <b>지켜야 할 경계</b>를 먼저 정해 두는 편이 나중에 고칠 곳을 줄인다고 생각합니다. 백엔드 테스트 370개(2026.11.25 기준)와 함께 기능을 늘려 가고 있습니다.</p>
+          <p>여러 사람이 같은 데이터와 응답을 다루는 서비스에서는, 기능을 더하기 전에 <b>지켜야 할 경계</b>를 먼저 정해 두는 편이 나중에 고칠 곳을 줄인다고 생각합니다.</p>
           <h3><i>2</i>권한과 응답 형식을 먼저 정합니다</h3>
         </div>
       </details>
@@ -595,6 +596,16 @@
           <p>Astra에서는 녹음, 요약, 알림까지 넣으려던 기획을 회의 녹취로 매주 정리해 <b>자료 가져오기, 위키, 챗봇</b>으로 좁혔습니다. HomeFit 10인 팀에서는 공통 응답과 오류 규칙을 문서로 고정하고, 결과가 서로 다른 테스트 계정 세 개로 Android 앱과의 <b>통합 테스트</b>를 이끌었습니다.</p>
           <p>제가 겪은 협업의 병목은 대부분 서로 다르게 이해한 약속이었습니다. 그래서 말로 맞춘 것을 <b>문서와 테스트 계정</b>처럼 누구나 직접 확인할 수 있는 형태로 남기고, 다른 파트가 받아서 바로 쓸 수 있게 넘깁니다.</p>
           <h3><i>4</i>팀이 같은 약속을 보고 일하도록 맞춥니다</h3>
+        </div>
+      </details>
+      <details name="strength">
+        <summary><i>5</i><span>AI</span></summary>
+        <div class="card-body">
+          <img src="assets/projects/memorize/exam-builder.webp" width="1600" height="1071" alt="Claude Code와 Codex를 함께 써서 만든 메모라이즈의 내 시험 만들기 화면" loading="lazy" decoding="async">
+          <p>메모라이즈는 <b>Claude Code와 Codex</b>를 함께 써서 만듭니다. 새 기능은 설계 문서와 요청, 응답의 모양을 먼저 확정하고, 실패하는 테스트를 먼저 쓴 뒤에 구현을 맡깁니다.</p>
+          <p>결과는 코드를 올릴 때마다 도는 자동화 테스트 <b>3,514개</b>로 확인합니다. main 병합, 배포, 운영 DB 변경은 제가 직접 하고, 도구는 운영 DB에 접속하지 않습니다.</p>
+          <p>GreenBrain 4인 팀에서는 PRD, 시스템 구조, API 명세를 먼저 정하고, AI 도구가 그 <b>문서와 규칙</b>을 따라 작업하도록 하네스를 세웠습니다. AI가 빠르게 만들수록 무엇을 맡기고 무엇으로 확인할지는 사람이 정해야 한다고 생각합니다.</p>
+          <h3><i>5</i>AI에 맡길 범위와 확인 방법을 먼저 정합니다</h3>
         </div>
       </details>
     </div>
@@ -621,7 +632,7 @@
       <div><dt>이메일</dt><dd><a href="mailto:dissolve1882@naver.com">dissolve1882@naver.com</a></dd></div>
       <div><dt>GitHub</dt><dd><a href="https://github.com/inhadissolve" target="_blank" rel="noopener noreferrer">@inhadissolve</a></dd></div>
       <div><dt>블로그</dt><dd><a href="https://blog.naver.com/dissolve_chan" target="_blank" rel="noopener noreferrer">blog.naver.com/dissolve_chan</a></dd></div>
-      <div><dt>문서</dt><dd><a href="assets/resume.pdf?v=20261206" download="김찬혁_이력서.pdf">이력서 PDF</a> · <a href="assets/portfolio.pdf?v=20261206" download="김찬혁_포트폴리오.pdf">포트폴리오 PDF</a></dd></div>
+      <div><dt>문서</dt><dd><a href="assets/resume.pdf?v=20261206-2" download="김찬혁_이력서.pdf">이력서 PDF</a> · <a href="assets/portfolio.pdf?v=20261206-2" download="김찬혁_포트폴리오.pdf">포트폴리오 PDF</a></dd></div>
     </dl>
     <p class="home-foot">내용 기준 2026년 12월</p>
   </section>
