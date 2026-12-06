@@ -3,7 +3,7 @@
 @layer theme, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
-@source "../*.html";
+@source "../index.html"; /* 체험판(memorize-demo.html)은 제 안에 스타일을 따로 두므로 읽지 않는다 */
 @source "../js/*.js";
 
 /* 화면 모드에 따라 바뀌는 아래 변수를 Tailwind 색 이름으로 쓴다: bg-surface, text-muted, border-line … */

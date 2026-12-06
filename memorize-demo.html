@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>메모라이즈 체험판 | 김찬혁</title>
+<meta name="description" content="메모라이즈의 시험지 만들기를 예시 데이터로 써 보는 체험판입니다. 화면이 서버에 보내는 요청 수를 옆에서 함께 볼 수 있습니다.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg?v=20261204" type="image/svg+xml">
+<script>
+  // 저장해 둔 화면 모드를 첫 그리기 전에 적용한다
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-5">
+<style>
+/* 체험판 전용. 색과 글꼴은 css/style.css의 변수를 그대로 쓰고, 앱 화면 안쪽만 실제 서비스의 파란색을 쓴다. */
+.demo { --app: #2563EB; --app-soft: #EFF6FF; --on-app: #FFFFFF; --bad: #B42318; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .demo { --app: #8AB4FF; --app-soft: #18233A; --on-app: #0B1220; --bad: #FF9B8F; } }
+:root[data-theme="dark"] .demo { --app: #8AB4FF; --app-soft: #18233A; --on-app: #0B1220; --bad: #FF9B8F; }
+
+.d-main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; }
+.d-back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 0; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
+.d-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.d-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.d-lead { max-width: 44em; margin-top: 10px; color: var(--muted); }
+.d-note { max-width: 44em; margin-top: 16px; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--muted); font-size: 14.5px; }
+
+.d-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; align-items: start; margin-top: 40px; }
+.d-app { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.6; }
+.d-app h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.d-sub { margin-top: 2px; color: var(--muted); }
+.d-app [hidden], .d-server [hidden] { display: none; }
+
+/* 시험 만들기 */
+.d-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.d-row:first-of-type { margin-top: 20px; }
+.d-row > b { font-size: 16px; }
+.d-label { margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.d-label + .d-seg + .d-label { margin-top: 16px; }
+.d-seg, .d-pills, .d-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-opt { position: relative; }
+.d-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.d-opt span { display: block; min-height: 44px; padding: 9px 16px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.d-opt input:checked + span { border-color: var(--app); background: var(--app-soft); color: var(--app); }
+.d-opt input:focus-visible + span { outline: 2px solid var(--app); outline-offset: 2px; }
+.d-pills .d-opt span { border-radius: 999px; }
+.d-types .d-opt { flex: 1 1 190px; }
+.d-types .d-opt span { padding: 12px 16px; }
+.d-types b { display: block; font-size: 16px; }
+.d-types small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+.d-make { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-radius: 14px; background: var(--app-soft); }
+.d-make p { color: var(--muted); font-size: 13.5px; }
+.d-make b { font-size: 16.5px; }
+
+.d-primary, .d-ghost { min-height: 48px; padding: 0 22px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease); }
+.d-primary { border: 0; background: var(--app); color: var(--on-app); }
+.d-ghost { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--fg); }
+.d-primary:active, .d-ghost:active { transform: scale(0.97); }
+.d-primary:focus-visible, .d-ghost:focus-visible { outline-color: var(--app); border-radius: 12px; }
+.d-ghost:disabled { opacity: 0.5; cursor: default; }
+
+/* 문제 풀기: 실제 서비스처럼 한 장에 모두 쓰고 한 번에 제출한다 */
+.d-sheet-lead { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
+.d-sheet li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.d-sheet h3 { font-size: 17px; font-weight: 800; }
+.d-qmeta { color: var(--muted); font-size: 13.5px; }
+.d-meaning { margin-top: 8px; }
+.d-sentence { margin-top: 6px; font-size: 20px; font-weight: 700; line-height: 2.1; }
+.d-sentence input { width: 6.5em; margin: 0 4px; padding: 2px 10px; border: 0; border-bottom: 2px solid var(--app); border-radius: 8px 8px 0 0; background: var(--app-soft); color: inherit; font: inherit; text-align: center; }
+.d-full { display: block; width: 100%; margin-top: 10px; padding: 12px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; font-size: 17px; font-weight: 600; }
+.d-sentence input:focus-visible, .d-full:focus-visible { outline: 2px solid var(--app); outline-offset: 2px; }
+.d-submit { position: sticky; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 12px 12px 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); font-weight: 700; font-variant-numeric: tabular-nums; }
+.d-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* 결과 */
+.d-done { color: var(--accent); font-size: 14px; font-weight: 700; }
+.d-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.d-strip div { padding: 14px 16px; }
+.d-strip div + div { border-left: 1px solid var(--line); }
+.d-strip dt { color: var(--muted); font-size: 13.5px; }
+.d-strip dd { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.d-strip div:first-child dd { color: var(--app); }
+.d-strip .is-bad { color: var(--bad); }
+.d-wrong { margin-top: 20px; padding: 16px 20px; border-radius: 14px; background: var(--soft); }
+.d-wrong li { padding: 10px 0; border-top: 1px solid var(--line); }
+.d-wrong li b { display: block; }
+.d-wrong li span { display: block; color: var(--muted); font-size: 14.5px; }
+.d-wrong .d-explain { margin-top: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.d-allright { margin-top: 20px; font-weight: 700; }
+
+/* 서버 기록 */
+.d-server { position: sticky; top: 24px; padding: 24px; border-radius: 20px; background: var(--soft); font-size: 14.5px; line-height: 1.6; }
+.d-server h2 { font-size: 18px; font-weight: 800; }
+.d-server h3 { margin-top: 24px; font-size: 14.5px; font-weight: 800; }
+.d-count { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.d-count dt { color: var(--muted); font-size: 13px; }
+.d-count dd { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.d-count dd small { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.d-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.d-table th, .d-table td { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 500; }
+.d-table thead th { border-top: 0; color: var(--muted); font-size: 13px; }
+.d-table td:last-child, .d-table th:last-child { text-align: right; font-weight: 700; }
+.d-table tbody th { font-weight: 700; }
+.d-server .d-ghost { width: 100%; margin-top: 16px; }
+.d-explain { margin-top: 12px; color: var(--muted); }
+.d-fact { margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--line-strong); }
+.d-explain b { color: var(--fg); }
+.d-log { margin-top: 8px; min-height: 15em; }
+.d-log li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 0 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.d-log time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.d-log code { overflow-wrap: anywhere; font: 600 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.d-log span { grid-column: 2; color: var(--muted); font-size: 13px; }
+.d-log .d-empty { display: block; color: var(--muted); }
+.d-calc .d-seg { margin-top: 10px; }
+.d-calc .d-opt span { min-height: 0; padding: 6px 12px; background: var(--surface); font-size: 14px; }
+.d-calc .d-opt input:checked + span { border-color: var(--accent); background: var(--tint); color: var(--accent); }
+.d-calc .d-opt input:focus-visible + span { outline-color: var(--accent); }
+.d-out { margin-top: 12px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.d-out small { display: block; color: var(--muted); font-size: 13px; font-weight: 500; }
+
+/* 좁은 화면: 서버 기록을 아래로 내리고, 아래쪽 막대로 요청 수를 계속 보여 준다 */
+.d-bar { display: none; }
+@media (max-width: 900px) {
+  .d-main { padding: 24px 20px 120px; }
+  .d-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+  .d-app { padding: 22px 18px; }
+  .d-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .d-server { position: static; padding: 22px 18px; }
+  .d-sentence { font-size: 18px; }
+  .d-submit { bottom: 76px; }
+  .d-strip dd { font-size: 21px; }
+  .d-make .d-primary { width: 100%; }
+  .d-bar { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 18px; border-radius: 16px; background: var(--fg); color: var(--bg); font-size: 14.5px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .d-bar span:last-child { font-weight: 500; opacity: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) { .d-opt span, .d-primary, .d-ghost { transition: none; } }
+</style>
+</head>
+<body class="demo">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<main id="main" class="d-main">
+  <header class="d-head">
+    <a class="d-back" href="index.html#memorize"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8 10 12.5"/></svg>포트폴리오로 돌아가기</a>
+    <h1>메모라이즈 체험판</h1>
+    <p class="d-lead">시험지를 만들어 풀어 보세요. 그동안 화면이 서버에 보내는 요청을 옆에서 함께 볼 수 있습니다.</p>
+    <p class="d-note">예시 데이터(속담)로 만든 체험판입니다. 실제 서비스와 서버에는 연결되지 않습니다. 화면 구성, 채점 규칙, 요청 주소와 주기는 실제 서비스의 코드를 따랐고, 문항 수만 짧게 줄였습니다.</p>
+  </header>
+
+  <div class="d-grid">
+    <section class="d-app" aria-labelledby="app-title">
+      <form id="builder">
+        <h2 id="app-title">내 시험 만들기</h2>
+        <p class="d-sub">범위와 문제만 고르면 돼요</p>
+
+        <div class="d-row" role="group" aria-labelledby="row-range">
+          <b id="row-range">범위</b>
+          <div>
+            <p class="d-label" id="label-course">과정</p>
+            <div class="d-seg" role="radiogroup" aria-labelledby="label-course">
+              <label class="d-opt"><input type="radio" name="course" value="1" checked><span>1과정</span></label>
+              <label class="d-opt"><input type="radio" name="course" value="2"><span>2과정</span></label>
+            </div>
+            <p class="d-label" id="label-day">일차</p>
+            <div class="d-pills" role="radiogroup" aria-labelledby="label-day">
+              <label class="d-opt"><input type="radio" name="day" value="0" checked><span>전체 일차</span></label>
+              <label class="d-opt"><input type="radio" name="day" value="1"><span>1일차</span></label>
+              <label class="d-opt"><input type="radio" name="day" value="2"><span>2일차</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-row" role="radiogroup" aria-labelledby="row-type">
+          <b id="row-type">유형</b>
+          <div class="d-types">
+            <label class="d-opt"><input type="radio" name="type" value="blank" checked><span><b>빈칸 채우기</b><small>비워 둔 낱말을 채워요</small></span></label>
+            <label class="d-opt"><input type="radio" name="type" value="full"><span><b>전체 쓰기</b><small>문장을 처음부터 끝까지 써요</small></span></label>
+          </div>
+        </div>
+
+        <div class="d-row" role="radiogroup" aria-labelledby="row-count">
+          <b id="row-count">문항 수</b>
+          <div class="d-seg">
+            <label class="d-opt"><input type="radio" name="count" value="3" checked><span>3문제</span></label>
+            <label class="d-opt"><input type="radio" name="count" value="5"><span>5문제</span></label>
+          </div>
+        </div>
+
+        <div class="d-make">
+          <div><p>이렇게 만들어요</p><b id="summary"></b></div>
+          <button class="d-primary">시험지 만들기</button>
+        </div>
+      </form>
+
+      <form id="solve" hidden>
+        <h2 id="paper-title" tabindex="-1"></h2>
+        <p class="d-sub" id="paper-meta"></p>
+        <p class="d-sheet-lead">문제를 이어서 쓰고, 한 번에 제출해요.</p>
+        <ol id="sheet" class="d-sheet"></ol>
+        <div class="d-submit">
+          <span id="written"></span>
+          <button class="d-primary">제출하고 채점</button>
+        </div>
+      </form>
+
+      <div id="result" hidden>
+        <p class="d-done">채점 완료</p>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <dl class="d-strip">
+          <div><dt>점수</dt><dd id="score"></dd></div>
+          <div><dt>정답</dt><dd id="correct"></dd></div>
+          <div><dt>다시 볼 문제</dt><dd id="review-n"></dd></div>
+        </dl>
+        <div id="reviewbox" class="d-wrong">
+          <p class="d-label">다시 볼 문제</p>
+          <ul id="review"></ul>
+          <p class="d-explain">틀린 문장은 오답노트에 저장되고 내일 복습에도 나와요.</p>
+        </div>
+        <p id="allright" class="d-allright">모두 맞혔어요. 다른 범위로도 시험지를 만들어 점검해 보세요.</p>
+        <div class="d-actions">
+          <button type="button" id="retry" class="d-ghost">같은 시험 다시 풀기</button>
+          <button type="button" id="again" class="d-primary">새 시험지 만들기</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="d-server" aria-labelledby="srv-title">
+      <h2 id="srv-title">서버에서 일어나는 일</h2>
+      <dl class="d-count">
+        <div><dt>지금까지 보낸 요청</dt><dd><span id="n-total">0</span><small>회</small></dd></div>
+        <div><dt>화면을 켜 둔 시간</dt><dd id="clock">0분 00초</dd></div>
+      </dl>
+      <table class="d-table">
+        <thead><tr><th scope="col">요청</th><th scope="col">언제</th><th scope="col">횟수</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">배지 확인</th><td>30초마다</td><td id="n-badge">0</td></tr>
+          <tr><th scope="row">알림 확인</th><td>30초마다</td><td id="n-notice">0</td></tr>
+          <tr><th scope="row">접속 신호</th><td>2분마다</td><td id="n-presence">0</td></tr>
+          <tr><th scope="row">내가 누른 것</th><td>누를 때만</td><td id="n-user">0</td></tr>
+        </tbody>
+      </table>
+      <button type="button" id="ff" class="d-ghost">한 시간 켜 둔 것으로 빨리 감기</button>
+      <p id="ff-note" class="d-explain" role="status">아무것도 누르지 않아도 요청이 나갑니다. 로그인한 화면은 열어 두기만 해도 주기적으로 서버를 부릅니다. 탭을 가리면 멈춥니다.</p>
+      <p class="d-explain d-fact">시험 한 번에 나가는 요청은 문제 수와 상관없이 <b>3회</b>입니다. 만들기, 응시 시작, 제출입니다. 답을 쓰는 동안에는 서버를 부르지 않습니다.</p>
+
+      <h3>방금 나간 요청</h3>
+      <ol id="log" class="d-log" aria-live="off"><li class="d-empty">아직 없습니다.</li></ol>
+
+      <div class="d-calc">
+        <h3 id="calc-title">이 숫자로 부하를 계산합니다</h3>
+        <p class="d-explain">한 사람이 한 시간에 약 270회입니다. 여기에 동시에 켜 둔 사람 수를 곱합니다.</p>
+        <div class="d-seg" role="radiogroup" aria-labelledby="calc-title">
+          <label class="d-opt"><input type="radio" name="people" value="36" checked><span>36명</span></label>
+          <label class="d-opt"><input type="radio" name="people" value="100"><span>100명</span></label>
+          <label class="d-opt"><input type="radio" name="people" value="300"><span>300명</span></label>
+        </div>
+        <p class="d-out" id="calc-out"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<a class="d-bar" href="#srv-title"><span>보낸 요청 <span id="bar-n">0</span>회</span><span>서버 기록 보기</span></a>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  // 예시 데이터: 속담. blank는 빈칸 채우기에서 가리는 낱말이다.
+  var DATA = [
+    { course: 1, day: 1, text: "가는 말이 고와야 오는 말이 곱다", meaning: "내가 먼저 잘 대해야 남도 나를 잘 대한다", blank: "오는" },
+    { course: 1, day: 1, text: "낮말은 새가 듣고 밤말은 쥐가 듣는다", meaning: "아무도 없는 곳에서도 말을 조심해야 한다", blank: "쥐가" },
+    { course: 1, day: 1, text: "말 한마디로 천 냥 빚을 갚는다", meaning: "말을 잘하면 어려운 일도 풀 수 있다", blank: "천" },
+    { course: 1, day: 2, text: "천 리 길도 한 걸음부터", meaning: "큰일도 작은 시작에서 출발한다", blank: "걸음부터" },
+    { course: 1, day: 2, text: "티끌 모아 태산", meaning: "작은 것도 모이면 크게 된다", blank: "태산" },
+    { course: 1, day: 2, text: "시작이 반이다", meaning: "시작하기가 어렵지, 시작하면 끝내기는 쉽다", blank: "반이다" },
+    { course: 2, day: 1, text: "소 잃고 외양간 고친다", meaning: "일을 그르친 뒤에야 뒤늦게 손을 쓴다", blank: "외양간" },
+    { course: 2, day: 1, text: "돌다리도 두들겨 보고 건너라", meaning: "잘 아는 일도 조심해서 확인한다", blank: "두들겨" },
+    { course: 2, day: 1, text: "아는 길도 물어 가라", meaning: "쉬운 일도 확인하고 한다", blank: "물어" },
+    { course: 2, day: 2, text: "백지장도 맞들면 낫다", meaning: "쉬운 일도 함께 하면 더 쉽다", blank: "맞들면" },
+    { course: 2, day: 2, text: "사공이 많으면 배가 산으로 간다", meaning: "지시하는 사람이 많으면 일이 엉뚱하게 흘러간다", blank: "산으로" },
+    { course: 2, day: 2, text: "구슬이 서 말이라도 꿰어야 보배", meaning: "좋은 것도 다듬어 쓸 수 있게 해야 값지다", blank: "꿰어야" }
+  ];
+  var TYPE = { blank: "빈칸 채우기", full: "전체 쓰기" };
+
+  // 화면을 켜 두기만 해도 나가는 주기 요청 (실제 서비스의 주소와 주기)
+  var POLLS = [
+    { key: "badge", every: 30, line: "GET /api/v1/inquiry/my/unread-answer-count", note: "배지 확인, 30초마다" },
+    { key: "notice", every: 30, line: "GET /api/v1/notifications", note: "알림 확인, 30초마다" },
+    { key: "presence", every: 120, line: "POST /api/v1/auth/activity", note: "접속 신호, 2분마다" }
+  ];
+  // 사용자가 누를 때 나가는 요청 (실제 서비스의 주소와 순서)
+  var OPEN = { line: "GET /api/v1/exams", note: "시험 화면을 열 때 목록 1번" };
+  var CREATE = { line: "POST /api/v1/exams/range", note: "시험지 만들기. 문제 전체가 응답에 담겨 옵니다" };
+  var ATTEMPT = { line: "POST /api/v1/exams/{id}/attempts", note: "응시 시작" };
+  var SUBMIT = { line: "POST /api/v1/exams/{id}/submissions", note: "답안 전체를 한 번에 채점. 글자 비교 규칙, AI 호출 없음" };
+  var HOUR = 3600;
+  var PER_HOUR = POLLS.reduce(function (a, p) { return a + Math.floor(HOUR / p.every); }, 0);
+
+  // 실제 채점 규칙: 글자 모양을 통일하고, 띄어쓰기와 문장 부호를 버린 뒤 완전히 같은지 본다
+  function norm(s) { return s.normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g, ""); }
+  // 스스로 확인: 주기 요청의 한 시간 합계와 채점 규칙
+  console.assert(PER_HOUR === 270, "한 시간 주기 요청은 270회여야 한다", PER_HOUR);
+  console.assert(norm(" 티끌 모아, 태산. ") === "티끌모아태산", "채점은 띄어쓰기와 문장 부호를 무시한다");
+  DATA.forEach(function (d) { console.assert(d.text.split(d.blank).length === 2, "빈칸 낱말은 문장에 한 번만 나와야 한다", d.text); });
+
+  // ---------- 서버 기록 ----------
+  var sim = 0, speed = 1, ffEnd = 0, last = performance.now();
+  var counts = { badge: 0, notice: 0, presence: 0, user: 0 }, log = [];
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clock(sec) {
+    var s = Math.floor(sec), h = Math.floor(s / HOUR), m = Math.floor((s % HOUR) / 60), r = s % 60;
+    return (h ? h + "시간 " : "") + m + "분 " + (r < 10 ? "0" : "") + r + "초";
+  }
+  function record(req, at) { log.push({ at: at, line: req.line, note: req.note }); if (log.length > 6) log.shift(); }
+  function hit(reqs) { reqs.forEach(function (r) { counts.user++; record(r, sim); }); render(); }
+  function advance(dt) {
+    var before = sim; sim += dt;
+    POLLS.forEach(function (p) {
+      var from = Math.floor(before / p.every), to = Math.floor(sim / p.every);
+      for (var i = from + 1; i <= to; i++) { counts[p.key]++; record(p, i * p.every); }
+    });
+  }
+  function render() {
+    var total = counts.badge + counts.notice + counts.presence + counts.user;
+    $("n-total").textContent = total.toLocaleString("ko-KR");
+    $("bar-n").textContent = total.toLocaleString("ko-KR");
+    $("clock").textContent = clock(sim);
+    ["badge", "notice", "presence", "user"].forEach(function (k) { $("n-" + k).textContent = counts[k]; });
+    if (!log.length) return;
+    var list = $("log"); list.textContent = "";
+    log.slice().reverse().forEach(function (r) {
+      var li = el("li"); li.appendChild(el("time", clock(r.at))); li.appendChild(el("code", r.line)); li.appendChild(el("span", r.note));
+      list.appendChild(li);
+    });
+  }
+  function finishForward(before) {
+    speed = 1; ffEnd = 0; $("ff").disabled = false;
+    var sent = counts.badge + counts.notice + counts.presence - before;
+    var note = $("ff-note"); note.textContent = "";
+    note.appendChild(document.createTextNode("한 시간 동안 아무것도 누르지 않았는데 "));
+    note.appendChild(el("b", sent + "회"));
+    note.appendChild(document.createTextNode("가 나갔습니다. 서비스가 멈춘 뒤 이 숫자를 세었고, 그 뒤로는 부하를 접속자 수가 아니라 이 숫자에 머무는 시간을 곱해 계산합니다."));
+  }
+  var ffBefore = 0;
+  $("ff").addEventListener("click", function () {
+    ffBefore = counts.badge + counts.notice + counts.presence;
+    if (still) { advance(HOUR); finishForward(ffBefore); render(); return; }
+    ffEnd = sim + HOUR; speed = 600; this.disabled = true; // 6초쯤에 한 시간이 지나간다
+  });
+  setInterval(function () {
+    var now = performance.now(), dt = (now - last) / 1000; last = now;
+    if (document.hidden) return; // 가려진 탭에서는 시간을 세지 않는다
+    var step = dt * speed;
+    if (ffEnd && sim + step >= ffEnd) { advance(ffEnd - sim); finishForward(ffBefore); }
+    else advance(step);
+    render();
+  }, 100);
+
+  function calc() {
+    var n = +document.querySelector("input[name=people]:checked").value;
+    var out = $("calc-out"); out.textContent = n + "명이면 한 시간에 " + (PER_HOUR * n).toLocaleString("ko-KR") + "회";
+    out.appendChild(el("small", n === 36 ? "36명은 실제로 잰 최고 동시접속입니다." : n + "명은 계산에 넣은 가정입니다. 부하 테스트로 확인한 값이 아닙니다."));
+  }
+  document.querySelectorAll("input[name=people]").forEach(function (i) { i.addEventListener("change", calc); });
+
+  // ---------- 시험 ----------
+  var builder = $("builder"), solve = $("solve"), result = $("result"), exam = null; // exam: { items, type, title, meta }
+  function picked(name) { return builder.querySelector("input[name=" + name + "]:checked").value; }
+  function pool() {
+    var c = +picked("course"), d = +picked("day");
+    return DATA.filter(function (x) { return x.course === c && (!d || x.day === d); });
+  }
+  function summary() {
+    var d = +picked("day"), n = Math.min(+picked("count"), pool().length);
+    $("summary").textContent = picked("course") + "과정 · " + (d ? d + "일차" : "전체 일차") + " · " + TYPE[picked("type")] + " · " + n + "문제";
+  }
+  function show(view) { [builder, solve, result].forEach(function (v) { v.hidden = v !== view; }); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function today() { var d = new Date(); function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "." + z(d.getMonth() + 1) + "." + z(d.getDate()); }
+  function written() {
+    var n = [].filter.call(solve.querySelectorAll("#sheet input"), function (i) { return i.value.trim(); }).length;
+    $("written").textContent = "작성 " + n + " / " + exam.items.length;
+  }
+  // fresh가 참이면 새 시험지를 만든다. 거짓이면 같은 시험지로 응시만 새로 시작한다.
+  function start(fresh) {
+    if (fresh) {
+      var c = picked("course"), d = +picked("day"), type = picked("type"), items = shuffle(pool()).slice(0, +picked("count"));
+      exam = { items: items, type: type, title: c + "과정 시험 " + today(), meta: c + "과정 · " + (d ? d + "일차" : "전체 일차") + " · " + TYPE[type] + " · " + items.length + "문제" };
+      hit([CREATE]);
+    }
+    hit([ATTEMPT]);
+    $("paper-title").textContent = exam.title; $("paper-meta").textContent = exam.meta;
+    var sheet = $("sheet"); sheet.textContent = "";
+    exam.items.forEach(function (q, n) {
+      var li = el("li"), input = el("input");
+      input.type = "text"; input.autocomplete = "off"; input.spellcheck = false;
+      li.appendChild(el("h3", (n + 1) + "번"));
+      li.appendChild(el("p", q.course + "과정 · " + q.day + "일차 · " + TYPE[exam.type], "d-qmeta"));
+      li.appendChild(el("p", "뜻: " + q.meaning, "d-meaning"));
+      if (exam.type === "blank") {
+        var parts = q.text.split(q.blank), p = el("p", "", "d-sentence");
+        input.setAttribute("aria-label", (n + 1) + "번 빈칸에 들어갈 낱말");
+        p.appendChild(document.createTextNode(parts[0])); p.appendChild(input); p.appendChild(document.createTextNode(parts[1]));
+        li.appendChild(p);
+      } else {
+        input.className = "d-full"; input.setAttribute("aria-label", (n + 1) + "번, 이 뜻을 가진 속담 전체"); input.placeholder = "문장을 처음부터 끝까지 써 주세요";
+        li.appendChild(input);
+      }
+      sheet.appendChild(li);
+    });
+    written(); show(solve); $("paper-title").focus({ preventScroll: true });
+  }
+  function submit() {
+    var answers = [].map.call(solve.querySelectorAll("#sheet input"), function (i) { return i.value.trim(); });
+    var right = 0, list = $("review"); list.textContent = "";
+    exam.items.forEach(function (q, n) {
+      var a = answers[n], want = exam.type === "blank" ? q.blank : q.text;
+      if (a && norm(a) === norm(want)) { right++; return; }
+      var li = el("li");
+      li.appendChild(el("b", (n + 1) + "번 · " + (!a ? "쓰지 않았어요" : exam.type === "blank" ? "1번째 빈칸이 달라요" : "다르게 쓴 곳 있음")));
+      if (a) li.appendChild(el("span", "내 답안: " + a));
+      li.appendChild(el("span", "정답: " + q.text));
+      list.appendChild(li);
+    });
+    var total = exam.items.length, wrong = total - right;
+    $("result-title").textContent = exam.title;
+    $("score").textContent = (Math.round(right * 1000 / total) / 10) + "점"; // 정답 수 × 100 / 문항 수, 소수 첫째 자리까지
+    $("correct").textContent = right + " / " + total;
+    $("review-n").textContent = wrong; $("review-n").className = wrong ? "is-bad" : "";
+    $("reviewbox").hidden = !wrong; $("allright").hidden = !!wrong;
+    hit([SUBMIT]); show(result); $("result-title").focus({ preventScroll: true });
+  }
+
+  builder.addEventListener("change", summary);
+  builder.addEventListener("submit", function (e) { e.preventDefault(); start(true); });
+  solve.addEventListener("input", written);
+  solve.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
+  $("retry").addEventListener("click", function () { start(false); });
+  $("again").addEventListener("click", function () { show(builder); $("app-title").scrollIntoView({ block: "nearest" }); });
+
+  hit([OPEN]);
+  summary(); calc(); render();
+})();
+</script>
+</body>
+</html>
