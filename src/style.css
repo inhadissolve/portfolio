@@ -32,6 +32,7 @@
   --bg: #FFFFFF; --surface: #FFFFFF; --soft: #F3F5F4; --fg: #15201C; --muted: #54625C;
   --line: #D9E0DC; --line-strong: #9FADA6; --accent: #0B6B50; --on-accent: #FFFFFF;
   --tint: #E6F0EC;
+  --gold: #B7791F; --bronze: #C2571A; --blue: #2F6FB2;
   --shadow: 0 1px 2px rgba(21, 32, 28, 0.04), 0 10px 28px rgba(21, 32, 28, 0.06);
   --r: 12px;
   --scrim: rgb(8 14 12 / 0.74);
@@ -43,6 +44,7 @@
     --bg: #0F1513; --surface: #171F1C; --soft: #1A2320; --fg: #E6EDE9; --muted: #9BAAA3;
     --line: #26322D; --line-strong: #4A5A53; --accent: #57C29B; --on-accent: #0C1512;
     --tint: #18261F; --shadow: none;
+    --gold: #E9B949; --bronze: #F0915A; --blue: #7FB2E8;
   }
 }
 :root[data-theme="dark"] {
@@ -50,6 +52,7 @@
   --bg: #0F1513; --surface: #171F1C; --soft: #1A2320; --fg: #E6EDE9; --muted: #9BAAA3;
   --line: #26322D; --line-strong: #4A5A53; --accent: #57C29B; --on-accent: #0C1512;
   --tint: #18261F; --shadow: none;
+  --gold: #E9B949; --bronze: #F0915A; --blue: #7FB2E8;
 }
 
 @layer components {
@@ -132,8 +135,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 72px; }
 .lists h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-.lists h3 svg { width: 18px; height: 18px; color: var(--accent); }
-.lists ol { margin-top: 14px; padding-left: 26px; }
+.lists h3 { --ic: var(--accent); }
+.lists h3.ic-gold { --ic: var(--gold); }
+.lists h3.ic-bronze { --ic: var(--bronze); }
+.lists h3.ic-blue { --ic: var(--blue); }
+/* 아이콘을 같은 색의 옅은 바탕 위에 올린다. */
+.lists h3 svg { box-sizing: border-box; width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: color-mix(in srgb, var(--ic) 14%, transparent); color: var(--ic); }
+.lists ol { margin-top: 14px; padding-left: 36px; }
 .lists li + li { margin-top: 12px; }
 .lists time { display: block; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .lists b { display: block; font-size: 15px; line-height: 1.5; }
