@@ -341,6 +341,41 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 @starting-style { .zoom-dialog[open]::backdrop { opacity: 0; } }
 .zoom-dialog img { width: auto; max-width: 100%; margin: 0 auto; cursor: zoom-out; }
 .zoom-dialog form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; height: 0; }
+/* 한 일 목록: 제목만 늘어놓고, 누르면 문서 창으로 연다 */
+.work.is-doc { margin-top: 8px; }
+.work.is-doc > :not(h5) { display: none; }
+.work.is-doc h5 { margin: 0; }
+.doc-sec > :not(.work) + .work.is-doc { margin-top: 16px; }
+.work-open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); font: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; text-align: left; cursor: pointer; transition: border-color 160ms var(--ease), transform 160ms var(--ease); }
+.work-open svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
+.work-open:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) { .work-open:hover { border-color: var(--accent); } .work-open:hover svg { transform: translateX(3px); } }
+.doc-dialog { width: min(760px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--fg); overflow: auto; overscroll-behavior: contain; opacity: 0; transform: scale(0.97); transition: opacity 200ms var(--ease), transform 200ms var(--ease), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.doc-dialog[open] { opacity: 1; transform: none; }
+@starting-style { .doc-dialog[open] { opacity: 0; transform: scale(0.97); } }
+.doc-dialog::backdrop { background: var(--scrim); opacity: 0; transition: opacity 200ms var(--ease), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.doc-dialog[open]::backdrop { opacity: 1; }
+@starting-style { .doc-dialog[open]::backdrop { opacity: 0; } }
+.doc-dialog header { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.doc-dialog header p { color: var(--accent); font-size: 13px; font-weight: 800; }
+.doc-dialog h2 { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; text-wrap: balance; }
+.doc-dialog .zoom-close { flex: none; margin: 0; }
+.doc-dialog-body.work { margin: 0; padding: 8px 24px 28px; }
+html:has(.doc-dialog[open]) { overflow: hidden; }
+@media (max-width: 720px) {
+  .doc-dialog { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .doc-dialog header { padding: 16px 20px 14px; }
+  .doc-dialog h2 { font-size: 17px; }
+  .doc-dialog-body.work { padding: 4px 20px 24px; }
+}
+
+/* 핵심 역량 카드의 활용 도구 */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; padding: 14px 4px 0; border-top: 1px solid var(--line); }
+.tools p { margin: 0 6px 0 0; padding: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.tools ul { display: contents; }
+.tools li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; background: var(--soft); font-size: 13px; font-weight: 600; }
+.tools .logo { flex: none; width: 13px; height: 13px; fill: currentColor; }
+
 .zoom-close { margin: 12px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 
 @media (max-width: 900px) {
@@ -355,7 +390,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pill a, .exp-more svg, .cards details, .award-photos figure, .zoom-dialog, .zoom-dialog::backdrop { transition: none; }
+  .pill a, .exp-more svg, .cards details, .award-photos figure, .zoom-dialog, .zoom-dialog::backdrop, .doc-dialog, .doc-dialog::backdrop, .work-open, .work-open svg { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 

@@ -73,6 +73,61 @@
   });
 })();
 
+// 자세히 보기 안의 "한 일"은 제목만 늘어놓고, 누르면 문서 창으로 연다.
+// 스크립트가 없으면 지금처럼 그 자리에 다 보인다.
+(function () {
+  "use strict";
+  var works = document.querySelectorAll(".exp-doc .work");
+  if (!works.length || !window.HTMLDialogElement) return;
+
+  var dialog = document.createElement("dialog");
+  dialog.className = "doc-dialog";
+  dialog.setAttribute("aria-labelledby", "docDialogTitle");
+  dialog.innerHTML =
+    '<header><div><p></p><h2 id="docDialogTitle"></h2></div>' +
+    '<form method="dialog"><button class="zoom-close">닫기</button></form></header>' +
+    '<div class="doc-dialog-body work"></div>';
+  document.body.appendChild(dialog);
+  var project = dialog.querySelector("header p");
+  var title = dialog.querySelector("h2");
+  var body = dialog.querySelector(".doc-dialog-body");
+  var from = null; // 지금 창에 내용을 빌려준 항목
+
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close(); // 창 바깥 어두운 곳을 누르면 닫는다
+  });
+  function putBack() {
+    if (!from) return;
+    while (body.firstChild) from.appendChild(body.firstChild);
+    from = null;
+  }
+  dialog.addEventListener("close", putBack);
+
+  works.forEach(function (w) {
+    var h = w.querySelector("h5");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "work-open";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = '<span></span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+    btn.firstChild.textContent = h.textContent;
+    h.textContent = "";
+    h.appendChild(btn);
+    w.classList.add("is-doc");
+
+    btn.addEventListener("click", function () {
+      putBack(); // 닫힘 알림이 아직 안 왔어도 앞의 내용을 먼저 돌려놓는다
+      from = w;
+      project.textContent = w.closest(".exp").querySelector("h3").textContent;
+      title.textContent = btn.textContent;
+      // 복사하지 않고 옮긴다. 그림 확대 연결이 그대로 살아 있고, 닫으면 제자리로 돌아간다.
+      while (h.nextSibling) body.appendChild(h.nextSibling);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+})();
+
 // 화면 캡처와 사진을 누르면 원본 크기로 연다
 (function () {
   "use strict";
