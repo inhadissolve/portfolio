@@ -5,7 +5,8 @@ const fs = require("fs"), path = require("path");
 const cacheRoot = path.join(process.env.LOCALAPPDATA, "npm-cache/_npx");
 const pw = fs.readdirSync(cacheRoot).map((d) => path.join(cacheRoot, d, "node_modules/playwright-core")).find((p) => fs.existsSync(p));
 const { chromium } = require(pw);
-const chrome = fs.readdirSync(path.join(process.env.LOCALAPPDATA, "ms-playwright")).filter((d) => d.startsWith("chromium-")).sort().pop();
+// 최신 Chromium이 이 PC에서 안 뜨면 PW_CHROME=chromium-1228처럼 폴더를 지정한다.
+const chrome = process.env.PW_CHROME || fs.readdirSync(path.join(process.env.LOCALAPPDATA, "ms-playwright")).filter((d) => d.startsWith("chromium-")).sort().pop();
 const preview = process.argv[2];
 
 (async () => {
