@@ -165,3 +165,4 @@ body.pf { font-size: 8.8pt; }
 .screens div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
 .screens img { height: 44mm; object-fit: cover; object-position: top; }
 .closing > p small { display: block; margin-top: 1mm; color: var(--muted); font-size: 8pt; font-weight: 500; }
+.r-closing { margin-top: 2.6mm; padding-top: 2.4mm; border-top: 0.5pt solid var(--line); font-size: 8.8pt; font-weight: 700; line-height: 1.5; }

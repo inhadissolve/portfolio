@@ -38,6 +38,12 @@ const preview = process.argv[2];
     }
     console.log(`${name}.pdf ${(fs.statSync(path.resolve(__dirname, `../assets/${name}.pdf`)).size / 1024).toFixed(0)}KB`);
   }
+  // 링크 미리보기(og:image) 이미지. 1200×630 그대로 찍는다.
+  const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await og.goto("file:///" + path.resolve(__dirname, "og.html").replace(/\\/g, "/"), { waitUntil: "networkidle" });
+  await og.evaluate(() => document.fonts.ready);
+  await og.screenshot({ path: path.resolve(__dirname, "../assets/og-image.png") });
+  console.log("og-image.png 1200x630");
   await browser.close();
   process.exit(failed ? 1 : 0);
 })();
