@@ -1,6 +1,6 @@
 # 김찬혁 | AI 서비스를 운영까지 해본 백엔드 개발자 포트폴리오
 
-> AI 기능을 실서비스에 붙이고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자입니다. 화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포했고, 그중 운영(트래픽 · 비용 산정, 테스트, 인프라)을 가장 깊게 다룹니다.
+> API 서버와 DB를 만들고, 트래픽 · 비용 · 장애까지 운영해본 백엔드 개발자입니다. 화면 · 서버 · 인프라를 직접 만들어 실사용자에게 배포했고, 그중 운영(트래픽 · 비용 산정, 테스트, 인프라)을 가장 깊게 다룹니다.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-3457FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://inhadissolve.github.io/portfolio/)
 [![Resume PDF](https://img.shields.io/badge/Resume-PDF-EF4444?style=for-the-badge)](https://inhadissolve.github.io/portfolio/assets/resume.pdf?v=20261201b)
